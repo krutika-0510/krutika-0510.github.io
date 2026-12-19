@@ -14,7 +14,8 @@ const projects = [
     tags: ["React Native", "Expo", "Node.js", "Express", "MongoDB"],
     link: "https://github.com/krutika-0510/GroceryWise",
     linkLabel: "View repository",
-    featured: true
+    featured: true,
+    category: "Mobile"
   },
   {
     number: "02",
@@ -23,7 +24,8 @@ const projects = [
     description: "A project exploring how digital tools can make civic participation and community issue reporting more accessible.",
     tags: ["Web Development", "JavaScript"],
     link: "https://github.com/krutika-0510/CIVICLINK",
-    linkLabel: "View repository"
+    linkLabel: "View repository",
+    category: "Web"
   },
   {
     number: "03",
@@ -32,7 +34,8 @@ const projects = [
     description: "A data-analysis project exploring Olympic medal data and presenting insights from historical sporting results.",
     tags: ["Python", "Data Analysis"],
     link: "https://github.com/krutika-0510/Olympic-medal-analysis",
-    linkLabel: "View repository"
+    linkLabel: "View repository",
+    category: "Data"
   }
 ];
 
@@ -49,6 +52,48 @@ function App() {
     return saved ? saved === "dark" : true;
   });
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const roles = ["Full-stack developer", "Backend enthusiast", "AI application explorer"];
+  const visibleProjects = activeFilter === "All" ? projects : projects.filter(project => project.category === activeFilter);
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(node => node.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    nodes.forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setRoleIndex(index => (index + 1) % roles.length), 2600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -60,6 +105,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <div className="reading-progress" style={{ width: `${scrollProgress}%` }} />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}>KP<span>.</span></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
@@ -81,6 +127,7 @@ function App() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> COMPUTER ENGINEERING STUDENT · INDIA</div>
             <h1>Building software<br />with <span className="accent-text">purpose.</span></h1>
+            <p className="hero-role" aria-live="polite">{roles[roleIndex]}<span className="typing-caret" /></p>
             <p className="hero-lede">I'm Krutika — an aspiring software developer interested in full-stack engineering, backend systems and practical AI applications.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
@@ -119,7 +166,7 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section section-wrap" id="about">
+        <section className="content-section section-wrap reveal" id="about">
           <div className="section-kicker">01 — ABOUT</div>
           <div className="about-grid">
             <h2>Curiosity first.<br /><span className="muted-heading">Impact always.</span></h2>
@@ -135,7 +182,7 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section skills-section" id="skills">
+        <section className="content-section skills-section reveal" id="skills">
           <div className="section-wrap">
             <div className="section-kicker">02 — TOOLKIT</div>
             <div className="section-heading-row"><h2>Things I work with<span className="accent-text">.</span></h2><p>A growing toolkit, built through coursework and hands-on projects.</p></div>
@@ -151,11 +198,14 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section section-wrap" id="projects">
+        <section className="content-section section-wrap reveal" id="projects">
           <div className="section-kicker">03 — SELECTED WORK</div>
           <div className="section-heading-row"><h2>Projects<span className="accent-text">.</span></h2><p>Learning by building real things.</p></div>
+          <div className="project-filters" role="group" aria-label="Filter projects">
+            {["All", "Mobile", "Web", "Data"].map(filter => <button key={filter} className={activeFilter === filter ? "filter-chip active" : "filter-chip"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
+          </div>
           <div className="project-list">
-            {projects.map((project) => (
+            {visibleProjects.map((project) => (
               <article className={project.featured ? "project-card featured-project" : "project-card"} key={project.number}>
                 <div className="project-number">{project.number}</div>
                 <div className="project-content">
@@ -170,7 +220,7 @@ function App() {
           <a className="text-link" href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ExternalLink size={15} /></a>
         </section>
 
-        <section className="content-section journey-section" id="journey">
+        <section className="content-section journey-section reveal" id="journey">
           <div className="section-wrap">
             <div className="section-kicker">04 — THE JOURNEY</div>
             <h2>Learning, experience<br />& milestones<span className="accent-text">.</span></h2>
@@ -191,7 +241,7 @@ function App() {
           </div>
         </section>
 
-        <section className="contact-section section-wrap" id="contact">
+        <section className="contact-section section-wrap reveal" id="contact">
           <div className="section-kicker">05 — CONTACT</div>
           <div className="contact-panel">
             <div><span className="contact-overline">HAVE AN OPPORTUNITY OR AN IDEA?</span><h2>Let's build<br /><span className="accent-text">something meaningful.</span></h2><p>I'm open to connecting about software development internships, projects and opportunities to learn.</p></div>
@@ -204,6 +254,7 @@ function App() {
         </section>
       </main>
 
+      <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUpRight size={19} /></button>
       <footer className="footer section-wrap"><a className="brand" href="#home">KP<span>.</span></a><p>Designed & built with curiosity.</p><span>© {new Date().getFullYear()} Krutika Pardule</span></footer>
     </div>
   );
