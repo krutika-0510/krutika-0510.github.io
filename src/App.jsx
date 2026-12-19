@@ -103,6 +103,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <div className="tech-background" aria-hidden="true"><div className="tech-grid" /><div className="tech-orb tech-orb-one" /><div className="tech-orb tech-orb-two" /><div className="circuit-lines" /><span className="tech-node node-one" /><span className="tech-node node-two" /><span className="tech-node node-three" /><span className="tech-node node-four" /></div>
       <div className="reading-progress" style={{ width: `${scrollProgress}%` }} />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}>KP<span>.</span></a>
