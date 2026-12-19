@@ -46,10 +46,9 @@ const projects = [
 ];
 
 const skills = [
-  { icon: Code2, title: "Programming", items: "JavaScript · Python · HTML · CSS" },
-  { icon: Smartphone, title: "Frontend & Mobile", items: "React · React Native · Expo" },
-  { icon: Database, title: "Backend & Data", items: "Node.js · Express · MongoDB · REST APIs" },
-  { icon: BrainCircuit, title: "Exploring", items: "Machine Learning · AI applications · Data analytics" }
+  { icon: Code2, title: "Web Development", items: "HTML · CSS · JavaScript · React" },
+  { icon: BrainCircuit, title: "Programming Languages", items: "Python · Java · C++" },
+  { icon: Database, title: "Tools & Databases", items: "Git · VS Code · MySQL · MongoDB" }
 ];
 
 function App() {
@@ -135,32 +134,30 @@ function App() {
       </header>
 
       <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot" /> COMPUTER ENGINEERING STUDENT · INDIA</div>
-            <h1>Hi, I’m Krutika.<br />I build with <span className="accent-text">purpose.</span></h1>
-            <p className="hero-role" aria-live="polite">{roles[roleIndex]}<span className="typing-caret" /></p>
-            <p className="hero-lede">Computer Engineering student, curious builder and aspiring software developer. I enjoy turning ideas into useful products while exploring full-stack engineering, backend systems and practical AI.</p>
-            <div className="hero-availability"><span className="availability-dot" /> OPEN TO INTERNSHIP & LEARNING OPPORTUNITIES</div>
+        <section className="hero section-wrap reference-hero" id="home">
+          <div className="hero-copy reference-hero-copy">
+            <div className="eyebrow"><span className="status-dot" /> HI, I'M</div>
+            <h1>Krutika<br /><span className="accent-text">Pardule</span></h1>
+            <p className="hero-role" aria-live="polite">{roles[roleIndex]} <span className="typing-caret" /></p>
+            <p className="hero-lede">I build responsive web applications and innovative solutions.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-              <a className="button button-quiet" href="#contact">Get in touch <ArrowDown size={16} /></a>
+              <a className="button button-primary" href="#projects">View Projects <ArrowUpRight size={17} /></a>
+              <a className="button button-quiet" href="#contact">Contact Me <Mail size={16} /></a>
             </div>
-            <div className="social-row">
-              <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
-              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
+            <div className="social-row reference-social">
+              <a aria-label="GitHub" href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={20} /></a>
+              <a aria-label="LinkedIn" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={20} /></a>
             </div>
           </div>
-          <div className="hero-art avatar-art" aria-label="Cartoon illustration of a female developer">
-            <div className="avatar-aura" />
-            <div className="avatar-orbit avatar-orbit-one" />
-            <div className="avatar-orbit avatar-orbit-two" />
-            <div className="avatar-float-label avatar-label-code"><Code2 size={14} /> BUILD</div>
-            <div className="avatar-float-label avatar-label-api"><Database size={14} /> BACKEND</div>
-            <div className="avatar-float-label avatar-label-ai"><Sparkles size={14} /> AI / ML</div>
-            <img className="cartoon-avatar" src="/avatar.svg" alt="Cartoon-style illustration of a woman software developer" />
-            <div className="avatar-caption"><span className="status-dot" /> CURIOUS MIND. CONTINUOUS BUILDER.</div>
-            <div className="hero-index">01 / 05</div>
+          <div className="hero-art avatar-art reference-avatar">
+            <div className="avatar-aura" /><div className="avatar-orbit avatar-orbit-one" /><div className="avatar-orbit avatar-orbit-two" />
+            <div className="reference-tech-bubble bubble-react"><Code2 size={17} /> REACT</div>
+            <div className="reference-tech-bubble bubble-python"><span>🐍</span> PYTHON</div>
+            <div className="reference-tech-bubble bubble-backend"><Database size={17} /> BACKEND</div>
+            <div className="reference-tech-bubble bubble-ai"><BrainCircuit size={17} /> AI</div>
+            <div className="reference-tech-bubble bubble-database"><Database size={18} /></div>
+            <img className="cartoon-avatar reference-cartoon" src="/avatar.svg" alt="Cartoon-style female software developer" />
+            <div className="avatar-floor-glow" />
           </div>
           <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
         </section>
@@ -172,32 +169,23 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section section-wrap reveal" id="about">
-          <div className="section-kicker">01 — ABOUT</div>
-          <div className="about-grid">
-            <h2>Curiosity first.<br /><span className="muted-heading">Impact always.</span></h2>
-            <div className="about-copy">
-              <p className="large-copy">I’m a Computer Engineering student who enjoys understanding how technology works — from the interface people use to the systems that power it.</p>
-              <p>My learning is hands-on: I build projects, explore new tools and strengthen my foundations through practical work. I’m especially interested in software development, backend engineering and AI-powered applications.</p>
-              <div className="about-facts">
-                <div><strong>8.21</strong><span>Diploma aggregate</span></div>
-                <div><strong>2026</strong><span>Building & learning</span></div>
-                <div><strong>∞</strong><span>Curiosity to explore</span></div>
-              </div>
-            </div>
-          </div>
+        <section className="content-section section-wrap reveal reference-about" id="about">
+          <div className="reference-about-icon"><Code2 size={76} /><span>&lt;/&gt;</span></div>
+          <div className="section-kicker">ABOUT ME</div>
+          <h2>A Bit About Me and What I Do</h2>
+          <div className="reference-underline" />
+          <p>I'm a passionate developer with a keen eye for creating efficient, user-friendly, and scalable applications. I love turning ideas into real-world solutions using clean code and modern technologies.</p>
         </section>
 
-        <section className="content-section skills-section reveal" id="skills">
+        <section className="content-section skills-section reveal reference-skills" id="skills">
           <div className="section-wrap">
-            <div className="section-kicker">02 — TOOLKIT</div>
-            <div className="section-heading-row"><h2>Things I work with<span className="accent-text">.</span></h2><p>A growing toolkit, built through coursework and hands-on projects.</p></div>
+            <div className="section-kicker">SKILLS &amp; EXPERTISE</div>
+            <h2>Technologies I Work With</h2>
+            <div className="reference-underline" />
             <div className="skills-grid">
               {skills.map(({ icon: Icon, title, items }, index) => (
-                <article className="skill-card" key={title}>
-                  <div className="skill-number">0{index + 1}</div>
-                  <Icon size={23} strokeWidth={1.6} />
-                  <h3>{title}</h3><p>{items}</p>
+                <article className="skill-card reference-skill-card" key={title}>
+                  <h3>{title}</h3><Icon size={27} /><p>{items}</p>
                 </article>
               ))}
             </div>
