@@ -170,3 +170,93 @@ h3{font-weight:600;letter-spacing:-.035em}
 .hero-role{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.025em}
 .project-content>p,.skill-card p,.timeline-item p{font-size:13px}
 @media(max-width:650px){h1{letter-spacing:-.055em}h2{letter-spacing:-.045em}.hero-lede{font-size:14px}}
+
+
+/* Larger, screen-proportional typography and a lighter, card-free layout */
+html{font-size:clamp(15px,1.05vw,18px)}
+.section-wrap{width:min(1320px,calc(100% - clamp(40px,8vw,144px)))}
+.topbar{width:min(1400px,calc(100% - clamp(40px,8vw,144px)))}
+.topbar{height:clamp(76px,7vw,100px)}
+.nav-links{gap:clamp(22px,3vw,44px)}
+.nav-links a,.nav-cta{font-size:clamp(13px,.95vw,16px)}
+.brand{font-size:clamp(28px,2.2vw,36px)}
+.hero{min-height:min(790px,calc(100svh - 80px));grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,80px)}
+.hero h1{font-size:clamp(64px,8.2vw,116px);max-width:900px;line-height:.99}
+.hero-role{font-size:clamp(15px,1.25vw,19px)}
+.hero-lede{font-size:clamp(16px,1.3vw,20px);max-width:650px;line-height:1.8}
+.eyebrow,.section-kicker,.project-type,.timeline-label,.contact-overline{font-size:clamp(10px,.8vw,12px)}
+.button{font-size:clamp(13px,1vw,16px);padding:15px 22px}
+.social-row a{font-size:clamp(13px,.95vw,15px)}
+.hero-art{height:clamp(420px,42vw,560px)}
+.code-card{width:min(470px,100%)}
+.code-lines{font-size:clamp(13px,1.05vw,16px);line-height:2.35;padding:28px 24px 32px}
+.code-top{height:48px}
+.code-top small{font-size:12px}
+.floating-chip{font-size:clamp(12px,.95vw,15px);padding:12px 16px}
+.content-section{padding-top:clamp(90px,10vw,150px);padding-bottom:clamp(90px,10vw,150px)}
+.about-grid h2,.section-heading-row h2,.journey-section h2,.contact-panel h2{font-size:clamp(44px,5.6vw,76px);line-height:1.08}
+.about-grid{gap:clamp(45px,7vw,110px)}
+.about-copy p{font-size:clamp(15px,1.15vw,18px);line-height:1.9}
+.about-copy .large-copy{font-size:clamp(18px,1.55vw,23px)}
+.about-facts strong{font-size:clamp(28px,2.3vw,36px)}
+.about-facts span{font-size:clamp(11px,.9vw,14px)}
+.section-heading-row>p{font-size:clamp(14px,1vw,16px);max-width:390px}
+.skills-grid{gap:clamp(18px,2vw,28px)}
+.skill-card{min-height:230px;padding:clamp(20px,2.3vw,34px)}
+.skill-card h3{font-size:clamp(17px,1.35vw,21px)}
+.skill-card p{font-size:clamp(13px,1vw,16px);line-height:1.8}
+.project-list{gap:clamp(18px,2vw,28px)}
+.project-card{grid-template-columns:42px minmax(0,1fr) 42px;gap:18px;padding-bottom:30px}
+.project-content h3{font-size:clamp(24px,2.1vw,32px)}
+.project-content>p{font-size:clamp(14px,1.05vw,17px);line-height:1.85}
+.tag-row span{font-size:11px;padding:8px 11px}
+.project-details-button,.text-link,.inline-link{font-size:clamp(13px,.95vw,15px)}
+.timeline-item h3{font-size:clamp(18px,1.45vw,22px)}
+.timeline-item p{font-size:clamp(14px,1.05vw,17px);line-height:1.85}
+.contact-panel{padding:clamp(30px,5vw,72px);gap:clamp(35px,5vw,75px)}
+.contact-panel>div:first-child p{font-size:clamp(14px,1.05vw,17px)}
+.contact-links a{font-size:clamp(14px,1.05vw,17px);padding:20px 0}
+.footer p,.footer>span{font-size:12px}
+
+/* Remove decorative white panels; let content sit directly on the animated canvas */
+.intro-strip{background:transparent;backdrop-filter:none;border-block:1px solid var(--line)}
+.skills-section,.journey-section{background:transparent;backdrop-filter:none}
+.skill-card{background:transparent;border:0;border-top:1px solid var(--line);padding-left:0;padding-right:0}
+.skill-card:hover{background:transparent;box-shadow:none;border-color:var(--accent)}
+.project-card,.featured-project{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.project-card:hover{background:transparent;box-shadow:none;border-color:var(--accent)}
+.project-visual{border-radius:10px}
+.contact-panel{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-left:0;padding-right:0}
+.code-card{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);box-shadow:0 22px 70px color-mix(in srgb,var(--accent) 10%,transparent)}
+.floating-chip{background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 9%,transparent)}
+.preview-window{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+@media(max-width:850px){
+ .section-wrap,.topbar{width:calc(100% - 48px)}
+ .hero{min-height:600px;gap:20px}
+ .hero h1{font-size:clamp(58px,8vw,82px)}
+ .about-grid h2,.section-heading-row h2,.journey-section h2,.contact-panel h2{font-size:clamp(42px,6vw,60px)}
+}
+@media(max-width:650px){
+ .section-wrap,.topbar{width:calc(100% - 36px)}
+ .hero{min-height:0;padding-top:70px;padding-bottom:88px}
+ .hero h1{font-size:clamp(52px,12.5vw,72px);letter-spacing:-.06em}
+ .hero-lede{font-size:16px;line-height:1.75}
+ .hero-role{font-size:16px}
+ .hero-art{height:340px;margin-top:30px}
+ .code-lines{font-size:12px}
+ .content-section{padding-top:82px;padding-bottom:82px}
+ .about-grid h2,.section-heading-row h2,.journey-section h2,.contact-panel h2{font-size:clamp(39px,10vw,54px)}
+ .about-copy p{font-size:15px}
+ .about-copy .large-copy{font-size:18px}
+ .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+ .skill-card{min-height:0;padding-top:20px}
+ .skill-card h3{font-size:17px}
+ .skill-card p{font-size:13px}
+ .project-content h3{font-size:23px}
+ .project-content>p{font-size:14px}
+ .timeline-item h3{font-size:17px}
+ .timeline-item p{font-size:14px}
+ .contact-panel{padding-top:32px;padding-bottom:32px}
+ .contact-links a{font-size:14px}
+ .strip-inner p{font-size:13px}
+}
