@@ -103,7 +103,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <div className="tech-background" aria-hidden="true"><div className="tech-grid" /><div className="tech-orb tech-orb-one" /><div className="tech-orb tech-orb-two" /><div className="circuit-lines" /><span className="tech-node node-one" /><span className="tech-node node-two" /><span className="tech-node node-three" /><span className="tech-node node-four" /></div>
+      <div className="tech-background" aria-hidden="true"><div className="tech-grid" /><div className="tech-network" /><div className="tech-orb tech-orb-one" /><div className="tech-orb tech-orb-two" /><div className="tech-orb tech-orb-three" /><div className="circuit-lines" /><div className="tech-scanline" /><span className="tech-node node-one" /><span className="tech-node node-two" /><span className="tech-node node-three" /><span className="tech-node node-four" /><span className="tech-node node-five" /><span className="tech-node node-six" /><span className="tech-label tech-label-one">{"</>"} CODE</span><span className="tech-label tech-label-two">API · DATA</span><span className="tech-label tech-label-three">AI / ML</span></div>
       <div className="reading-progress" style={{ width: `${scrollProgress}%` }} />
       <header className="topbar">
         <a className="brand" href="#home" onClick={closeMenu}>KP<span>.</span></a>
