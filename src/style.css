@@ -126,3 +126,29 @@
 :root[data-theme="dark"] .tech-background{opacity:.5}
 @media(max-width:650px){.tech-grid{background-size:38px 38px}.tech-orb{width:300px;height:300px}.circuit-lines{opacity:.12}}
 @media(prefers-reduced-motion:reduce){.tech-grid,.tech-orb,.tech-node{animation:none!important}}
+
+
+/* Richer animated network backdrop */
+.tech-background{opacity:1;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 58%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 3%,var(--bg)),var(--bg) 48%,color-mix(in srgb,#7cb8ed 5%,var(--bg)))}
+.tech-grid{opacity:.5;background-size:46px 46px;mask-image:linear-gradient(180deg,black 0%,rgba(0,0,0,.6) 48%,transparent 100%)}
+.tech-network{position:absolute;inset:0;opacity:.46;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='650' viewBox='0 0 900 650'%3E%3Cg fill='none' stroke='%238b7be0' stroke-width='1'%3E%3Cpath d='M35 90L170 150 275 65 405 140 535 75 680 155 845 80M35 90L90 280 210 355 170 150M170 150L275 270 405 140 480 330 680 155 760 360 845 80M90 280L35 500 210 355 300 520 480 330 560 545 760 360 845 535M210 355L405 440 480 330 680 470 760 360M300 520L405 440 560 545 680 470 845 535'/%3E%3C/g%3E%3Cg fill='%238b7be0'%3E%3Ccircle cx='35' cy='90' r='3'/%3E%3Ccircle cx='170' cy='150' r='4'/%3E%3Ccircle cx='275' cy='65' r='3'/%3E%3Ccircle cx='405' cy='140' r='4'/%3E%3Ccircle cx='535' cy='75' r='3'/%3E%3Ccircle cx='680' cy='155' r='4'/%3E%3Ccircle cx='845' cy='80' r='3'/%3E%3Ccircle cx='90' cy='280' r='3'/%3E%3Ccircle cx='210' cy='355' r='4'/%3E%3Ccircle cx='480' cy='330' r='4'/%3E%3Ccircle cx='760' cy='360' r='4'/%3E%3Ccircle cx='300' cy='520' r='3'/%3E%3Ccircle cx='560' cy='545' r='3'/%3E%3Ccircle cx='845' cy='535' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:min(1000px,100%) 720px;background-repeat:repeat;background-position:center top;animation:network-pan 42s linear infinite}
+.tech-orb{opacity:.22;filter:blur(85px)}
+.tech-orb-one{width:520px;height:520px;top:0;left:-250px}
+.tech-orb-two{width:560px;height:560px;top:28%;right:-270px}
+.tech-orb-three{position:absolute;width:420px;height:420px;left:35%;bottom:-240px;border-radius:50%;background:#b69cf4;filter:blur(90px);opacity:.13;animation:orb-drift-one 25s ease-in-out infinite alternate-reverse}
+.circuit-lines{opacity:.32}
+.tech-scanline{position:absolute;left:0;right:0;top:-20%;height:180px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 7%,transparent),transparent);animation:scan-down 13s linear infinite}
+.tech-node{width:8px;height:8px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 12%,transparent),0 0 22px color-mix(in srgb,var(--accent) 60%,transparent)}
+.node-five{left:49%;top:49%;animation-delay:-1.7s}.node-six{left:91%;top:56%;animation-delay:-2.8s}
+.tech-label{position:absolute;padding:8px 11px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:7px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(12px);color:var(--accent);font:9px "DM Mono",monospace;letter-spacing:1px;box-shadow:0 8px 25px var(--shadow);animation:label-hover 7s ease-in-out infinite}
+.tech-label-one{top:19%;left:18%}.tech-label-two{top:44%;right:13%;animation-delay:-2s}.tech-label-three{bottom:17%;left:43%;animation-delay:-4s}
+.hero{background:radial-gradient(ellipse at 75% 45%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 52%)}
+.intro-strip{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(8px)}
+.skills-section,.journey-section{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(7px)}
+@keyframes network-pan{from{background-position:center 0}to{background-position:center 720px}}
+@keyframes scan-down{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:.65}100%{transform:translateY(120vh);opacity:0}}
+@keyframes label-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+:root[data-theme="dark"] .tech-background{opacity:.95}
+:root[data-theme="dark"] .tech-network{opacity:.32}
+@media(max-width:650px){.tech-network{opacity:.23;background-size:100% 560px}.tech-label{font-size:7px;padding:6px 8px}.tech-label-one{left:4%;top:15%}.tech-label-two{right:3%;top:43%}.tech-label-three{left:35%;bottom:12%}.tech-orb-three{left:10%}}
+@media(prefers-reduced-motion:reduce){.tech-network,.tech-scanline,.tech-label{animation:none!important}}
