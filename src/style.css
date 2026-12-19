@@ -103,3 +103,26 @@
 .code-lines em{color:#c27b55}
 :root[data-theme="dark"] .code-lines em{color:#e9c09b}
 @media(max-width:650px){.hero h1{font-size:clamp(43px,11vw,58px);letter-spacing:-3px}.hero-availability{font-size:8px;letter-spacing:.3px}}
+
+
+/* Subtle technology-inspired animated background */
+.site-shell{position:relative;isolation:isolate}
+.site-shell> :not(.tech-background){position:relative;z-index:1}
+.tech-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.72}
+.tech-grid{position:absolute;inset:0;background-image:linear-gradient(to right,color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--accent) 7%,transparent) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 88%);animation:grid-drift 34s linear infinite}
+.tech-orb{position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(75px);opacity:.13;will-change:transform}
+.tech-orb-one{top:5%;left:-210px;background:#8d7bea;animation:orb-drift-one 19s ease-in-out infinite alternate}
+.tech-orb-two{top:45%;right:-230px;background:#65a8d8;animation:orb-drift-two 23s ease-in-out infinite alternate}
+.circuit-lines{position:absolute;inset:0;opacity:.22;background:linear-gradient(90deg,transparent 0 8%,var(--accent) 8.08%,transparent 8.16%) 0 16%/100% 1px no-repeat,linear-gradient(90deg,transparent 0 78%,var(--accent) 78.08%,transparent 78.16%) 0 72%/100% 1px no-repeat,linear-gradient(0deg,transparent 0 28%,var(--accent) 28.08%,transparent 28.16%) 12% 0/1px 100% no-repeat,linear-gradient(0deg,transparent 0 66%,var(--accent) 66.08%,transparent 66.16%) 82% 0/1px 100% no-repeat}
+.tech-node{position:absolute;width:7px;height:7px;border:1px solid var(--accent);border-radius:50%;background:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent),0 0 18px color-mix(in srgb,var(--accent) 35%,transparent);animation:node-pulse 3.8s ease-in-out infinite}
+.node-one{left:8%;top:16%}.node-two{left:78%;top:28%;animation-delay:-1.1s}.node-three{left:12%;top:72%;animation-delay:-2s}.node-four{right:8%;top:82%;animation-delay:-.6s}
+.hero{background:radial-gradient(ellipse at 78% 48%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 48%)}
+.content-section,.contact-section{background:transparent}
+.intro-strip,.skills-section,.journey-section{position:relative}
+@keyframes grid-drift{from{background-position:0 0}to{background-position:54px 54px}}
+@keyframes orb-drift-one{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(110px,65px,0) scale(1.12)}}
+@keyframes orb-drift-two{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-100px,-70px,0) scale(.88)}}
+@keyframes node-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+:root[data-theme="dark"] .tech-background{opacity:.5}
+@media(max-width:650px){.tech-grid{background-size:38px 38px}.tech-orb{width:300px;height:300px}.circuit-lines{opacity:.12}}
+@media(prefers-reduced-motion:reduce){.tech-grid,.tech-orb,.tech-node{animation:none!important}}
