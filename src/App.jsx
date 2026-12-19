@@ -47,7 +47,7 @@ const skills = [
 ];
 
 function App() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
   const [roleIndex, setRoleIndex] = useState(0);
@@ -95,8 +95,15 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
   }, [dark]);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const resetOnReload = () => window.scrollTo(0, 0);
+    window.addEventListener("beforeunload", resetOnReload);
+    return () => window.removeEventListener("beforeunload", resetOnReload);
+  }, []);
 
   const closeMenu = () => setMenuOpen(false);
   const navItems = ["About", "Skills", "Projects", "Journey", "Contact"];
