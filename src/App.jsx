@@ -55,6 +55,7 @@ function App() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [roleIndex, setRoleIndex] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
   const roles = ["Full-stack developer", "Backend enthusiast", "AI application explorer"];
   const visibleProjects = activeFilter === "All" ? projects : projects.filter(project => project.category === activeFilter);
 
@@ -207,11 +208,19 @@ function App() {
           <div className="project-list">
             {visibleProjects.map((project) => (
               <article className={project.featured ? "project-card featured-project" : "project-card"} key={project.number}>
+                <div className={"project-visual project-visual-" + project.category.toLowerCase()}>
+                  <div className="preview-window">
+                    <div className="preview-top"><span /><span /><span /><i>{project.name}</i></div>
+                    {project.category === "Mobile" ? <div className="phone-preview"><div className="phone-notch" /><b>Good morning!</b><span className="preview-pill" /><span /><span /><div className="preview-mini-grid"><i /><i /><i /></div></div> : project.category === "Web" ? <div className="web-preview"><b>Community hub</b><span /><span /><div className="web-preview-row"><i /><i /><i /></div></div> : <div className="data-preview"><b>Medal insights</b><div className="chart-bars"><i /><i /><i /><i /><i /><i /></div><span>Historical data · visual analysis</span></div>}
+                  </div>
+                  <span className="visual-caption">{project.category} · PROJECT {project.number}</span>
+                </div>
                 <div className="project-number">{project.number}</div>
                 <div className="project-content">
                   <div className="project-type">{project.type}</div>
                   <h3>{project.name}</h3><p>{project.description}</p>
                   <div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                  <button className="project-details-button" onClick={() => setSelectedProject(project)}>Explore project <ArrowUpRight size={15} /></button>
                 </div>
                 <a className="project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={project.linkLabel + ": " + project.name}><ArrowUpRight size={21} /></a>
               </article>
@@ -254,6 +263,17 @@ function App() {
         </section>
       </main>
 
+      {selectedProject && <div className="project-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
+        <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+          <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close project details"><X size={20} /></button>
+          <span className="project-type">{selectedProject.type} · PROJECT {selectedProject.number}</span>
+          <h2 id="project-modal-title">{selectedProject.name}<span className="accent-text">.</span></h2>
+          <p>{selectedProject.description}</p>
+          <div className="tag-row">{selectedProject.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <div className="modal-note"><Sparkles size={17} /> A learning project and ongoing work. Explore the repository for its current implementation and progress.</div>
+          <a className="button button-primary" href={selectedProject.link} target="_blank" rel="noreferrer">View GitHub repository <ArrowUpRight size={16} /></a>
+        </section>
+      </div>}
       <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUpRight size={19} /></button>
       <footer className="footer section-wrap"><a className="brand" href="#home">KP<span>.</span></a><p>Designed & built with curiosity.</p><span>© {new Date().getFullYear()} Krutika Pardule</span></footer>
     </div>
