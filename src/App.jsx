@@ -1,0 +1,212 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon,
+  Sun, X, Code2, Database, Smartphone, BrainCircuit, ExternalLink,
+  GraduationCap, BriefcaseBusiness, Award, Sparkles
+} from "lucide-react";
+
+const projects = [
+  {
+    number: "01",
+    name: "GroceryWise",
+    type: "FEATURED · FULL-STACK / MOBILE",
+    description: "A household food-management application focused on making pantry tracking, shopping and meal planning more organised. Built as an evolving product, with a React Native app and an Express/MongoDB backend.",
+    tags: ["React Native", "Expo", "Node.js", "Express", "MongoDB"],
+    link: "https://github.com/krutika-0510/GroceryWise",
+    linkLabel: "View repository",
+    featured: true
+  },
+  {
+    number: "02",
+    name: "CIVICLINK",
+    type: "WEB APPLICATION",
+    description: "A project exploring how digital tools can make civic participation and community issue reporting more accessible.",
+    tags: ["Web Development", "JavaScript"],
+    link: "https://github.com/krutika-0510/CIVICLINK",
+    linkLabel: "View repository"
+  },
+  {
+    number: "03",
+    name: "Olympic Medal Analysis",
+    type: "DATA ANALYSIS",
+    description: "A data-analysis project exploring Olympic medal data and presenting insights from historical sporting results.",
+    tags: ["Python", "Data Analysis"],
+    link: "https://github.com/krutika-0510/Olympic-medal-analysis",
+    linkLabel: "View repository"
+  }
+];
+
+const skills = [
+  { icon: Code2, title: "Programming", items: "JavaScript · Python · HTML · CSS" },
+  { icon: Smartphone, title: "Frontend & Mobile", items: "React · React Native · Expo" },
+  { icon: Database, title: "Backend & Data", items: "Node.js · Express · MongoDB · REST APIs" },
+  { icon: BrainCircuit, title: "Exploring", items: "Machine Learning · AI applications · Data analytics" }
+];
+
+function App() {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem("portfolio-theme");
+    return saved ? saved === "dark" : true;
+  });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    localStorage.setItem("portfolio-theme", dark ? "dark" : "light");
+  }, [dark]);
+
+  const closeMenu = () => setMenuOpen(false);
+  const navItems = ["About", "Skills", "Projects", "Journey", "Contact"];
+
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#home" onClick={closeMenu}>KP<span>.</span></a>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+          {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+        </nav>
+        <div className="top-actions">
+          <button className="icon-button theme-toggle" aria-label="Toggle colour theme" onClick={() => setDark(!dark)}>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <a className="nav-cta" href="#contact">Let's connect <ArrowUpRight size={15} /></a>
+          <button className="icon-button menu-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="status-dot" /> COMPUTER ENGINEERING STUDENT · INDIA</div>
+            <h1>Building software<br />with <span className="accent-text">purpose.</span></h1>
+            <p className="hero-lede">I'm Krutika — an aspiring software developer interested in full-stack engineering, backend systems and practical AI applications.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
+              <a className="button button-quiet" href="#contact">Get in touch <ArrowDown size={16} /></a>
+            </div>
+            <div className="social-row">
+              <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
+            </div>
+          </div>
+          <div className="hero-art" aria-label="Abstract decorative graphic">
+            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
+            <div className="hero-glow" />
+            <div className="code-card">
+              <div className="code-top"><span /><span /><span /><small>developer.js</small></div>
+              <div className="code-lines">
+                <p><i>01</i> <b>const</b> developer = {'{'}</p>
+                <p><i>02</i> &nbsp; curiosity: <em>true</em>,</p>
+                <p><i>03</i> &nbsp; learning: <em>"always"</em>,</p>
+                <p><i>04</i> &nbsp; building: <em>"useful things"</em></p>
+                <p><i>05</i> {'}'};</p>
+                <p className="code-comment"><i>06</i> // one step at a time ✦</p>
+              </div>
+            </div>
+            <div className="floating-chip chip-one"><Code2 size={15} /> Build</div>
+            <div className="floating-chip chip-two"><Sparkles size={15} /> Learn</div>
+            <div className="hero-index">01 / 05</div>
+          </div>
+          <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
+        </section>
+
+        <section className="intro-strip">
+          <div className="section-wrap strip-inner">
+            <span>CURIOUS BY NATURE</span><span className="strip-line" />
+            <p>Turning ideas into working products, one commit at a time.</p>
+          </div>
+        </section>
+
+        <section className="content-section section-wrap" id="about">
+          <div className="section-kicker">01 — ABOUT</div>
+          <div className="about-grid">
+            <h2>Curiosity first.<br /><span className="muted-heading">Impact always.</span></h2>
+            <div className="about-copy">
+              <p className="large-copy">I’m a Computer Engineering student who enjoys understanding how technology works — from the interface people use to the systems that power it.</p>
+              <p>My learning is hands-on: I build projects, explore new tools and strengthen my foundations through practical work. I’m especially interested in software development, backend engineering and AI-powered applications.</p>
+              <div className="about-facts">
+                <div><strong>8.21</strong><span>Diploma aggregate</span></div>
+                <div><strong>2026</strong><span>Building & learning</span></div>
+                <div><strong>∞</strong><span>Curiosity to explore</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section skills-section" id="skills">
+          <div className="section-wrap">
+            <div className="section-kicker">02 — TOOLKIT</div>
+            <div className="section-heading-row"><h2>Things I work with<span className="accent-text">.</span></h2><p>A growing toolkit, built through coursework and hands-on projects.</p></div>
+            <div className="skills-grid">
+              {skills.map(({ icon: Icon, title, items }, index) => (
+                <article className="skill-card" key={title}>
+                  <div className="skill-number">0{index + 1}</div>
+                  <Icon size={23} strokeWidth={1.6} />
+                  <h3>{title}</h3><p>{items}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section section-wrap" id="projects">
+          <div className="section-kicker">03 — SELECTED WORK</div>
+          <div className="section-heading-row"><h2>Projects<span className="accent-text">.</span></h2><p>Learning by building real things.</p></div>
+          <div className="project-list">
+            {projects.map((project) => (
+              <article className={project.featured ? "project-card featured-project" : "project-card"} key={project.number}>
+                <div className="project-number">{project.number}</div>
+                <div className="project-content">
+                  <div className="project-type">{project.type}</div>
+                  <h3>{project.name}</h3><p>{project.description}</p>
+                  <div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                </div>
+                <a className="project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={project.linkLabel + ": " + project.name}><ArrowUpRight size={21} /></a>
+              </article>
+            ))}
+          </div>
+          <a className="text-link" href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ExternalLink size={15} /></a>
+        </section>
+
+        <section className="content-section journey-section" id="journey">
+          <div className="section-wrap">
+            <div className="section-kicker">04 — THE JOURNEY</div>
+            <h2>Learning, experience<br />& milestones<span className="accent-text">.</span></h2>
+            <div className="timeline">
+              <article className="timeline-item">
+                <div className="timeline-icon"><GraduationCap size={19} /></div>
+                <div><span className="timeline-label">EDUCATION · CURRENT</span><h3>Computer Engineering</h3><p>TE / Semester V · VIVA Institute of Technology</p></div>
+              </article>
+              <article className="timeline-item">
+                <div className="timeline-icon"><BriefcaseBusiness size={19} /></div>
+                <div><span className="timeline-label">VIRTUAL EXPERIENCE · DEC 2026</span><h3>Deloitte Australia — Technology Job Simulation</h3><p>Completed practical Python tasks involving telemetry JSON conversion and ISO timestamp processing; all 3 local tests passed.</p><a href="https://www.theforage.com/" target="_blank" rel="noreferrer" className="inline-link">Forage <ArrowUpRight size={13} /></a></div>
+              </article>
+              <article className="timeline-item">
+                <div className="timeline-icon"><Award size={19} /></div>
+                <div><span className="timeline-label">CERTIFICATIONS & LEARNING</span><h3>Building foundations</h3><p>CodSoft Python Internship · Cisco Python Essentials 1 · edQuest MERN, Machine Learning & Problem Solving (30 hours).</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-wrap" id="contact">
+          <div className="section-kicker">05 — CONTACT</div>
+          <div className="contact-panel">
+            <div><span className="contact-overline">HAVE AN OPPORTUNITY OR AN IDEA?</span><h2>Let's build<br /><span className="accent-text">something meaningful.</span></h2><p>I'm open to connecting about software development internships, projects and opportunities to learn.</p></div>
+            <div className="contact-links">
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={18} /> Connect on LinkedIn <ArrowUpRight size={16} /></a>
+              <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={18} /> Find me on GitHub <ArrowUpRight size={16} /></a>
+              <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Mail size={18} /> Explore my work <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer section-wrap"><a className="brand" href="#home">KP<span>.</span></a><p>Designed & built with curiosity.</p><span>© {new Date().getFullYear()} Krutika Pardule</span></footer>
+    </div>
+  );
+}
+
+export default App;
