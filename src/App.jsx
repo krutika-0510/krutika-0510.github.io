@@ -54,6 +54,7 @@ const skills = [
 
 function App() {
   const [dark, setDark] = useState(true);
+  const [avatarTilt, setAvatarTilt] = useState({ x: 0, y: 0 });
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
   const [roleIndex, setRoleIndex] = useState(0);
@@ -151,22 +152,36 @@ function App() {
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a>
             </div>
           </div>
-          <div className="hero-art" aria-label="Abstract decorative graphic">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="hero-glow" />
-            <div className="code-card">
-              <div className="code-top"><span /><span /><span /><small>developer.js</small></div>
-              <div className="code-lines">
-                <p><i>01</i> <b>const</b> developer = {'{'}</p>
-                <p><i>02</i> &nbsp; curiosity: <em>true</em>,</p>
-                <p><i>03</i> &nbsp; learning: <em>"always"</em>,</p>
-                <p><i>04</i> &nbsp; building: <em>"useful things"</em></p>
-                <p><i>05</i> {'}'};</p>
-                <p className="code-comment"><i>06</i> // one step at a time ✦</p>
+          <div className="hero-art avatar-art" aria-label="Interactive 3D-style developer avatar" onPointerMove={event => {
+            if (event.pointerType === "touch") return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            setAvatarTilt({ x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) });
+          }} onPointerLeave={() => setAvatarTilt({ x: 0, y: 0 })}>
+            <div className="avatar-aura" />
+            <div className="avatar-orbit avatar-orbit-one" />
+            <div className="avatar-orbit avatar-orbit-two" />
+            <div className="avatar-float-label avatar-label-code"><Code2 size={14} /> BUILD</div>
+            <div className="avatar-float-label avatar-label-api"><Database size={14} /> BACKEND</div>
+            <div className="avatar-float-label avatar-label-ai"><Sparkles size={14} /> AI / ML</div>
+            <div className="developer-avatar" style={{ "--avatar-rotate-y": `${avatarTilt.x * 13}deg`, "--avatar-rotate-x": `${avatarTilt.y * -8}deg` }}>
+              <div className="avatar-shadow" />
+              <div className="avatar-hair avatar-hair-back" />
+              <div className="avatar-leg avatar-leg-left"><span className="avatar-shoe" /></div>
+              <div className="avatar-leg avatar-leg-right"><span className="avatar-shoe" /></div>
+              <div className="avatar-body">
+                <div className="avatar-neck" />
+                <div className="avatar-shirt"><span className="shirt-seam" /><span className="shirt-detail" /></div>
+                <div className="avatar-arm avatar-arm-left"><span className="avatar-hand" /></div>
+                <div className="avatar-arm avatar-arm-right"><span className="avatar-hand" /></div>
+              </div>
+              <div className="avatar-head">
+                <div className="avatar-hair avatar-hair-top" />
+                <div className="avatar-face"><i className="avatar-eye eye-left" /><i className="avatar-eye eye-right" /><i className="avatar-nose" /><i className="avatar-mouth" /></div>
               </div>
             </div>
-            <div className="floating-chip chip-one"><Code2 size={15} /> Build</div>
-            <div className="floating-chip chip-two"><Sparkles size={15} /> Learn</div>
+            <div className="avatar-caption"><span className="status-dot" /> CURIOUS MIND. CONTINUOUS BUILDER.</div>
             <div className="hero-index">01 / 05</div>
           </div>
           <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
