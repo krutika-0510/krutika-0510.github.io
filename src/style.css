@@ -152,3 +152,21 @@
 :root[data-theme="dark"] .tech-network{opacity:.32}
 @media(max-width:650px){.tech-network{opacity:.23;background-size:100% 560px}.tech-label{font-size:7px;padding:6px 8px}.tech-label-one{left:4%;top:15%}.tech-label-two{right:3%;top:43%}.tech-label-three{left:35%;bottom:12%}.tech-orb-three{left:10%}}
 @media(prefers-reduced-motion:reduce){.tech-network,.tech-scanline,.tech-label{animation:none!important}}
+
+
+/* Typography refresh: expressive headings, highly readable body, technical labels */
+:root{font-family:"Inter",sans-serif;font-optical-sizing:auto;font-synthesis:none;text-rendering:optimizeLegibility}
+body{font-family:"Inter",sans-serif;letter-spacing:-.012em}
+h1,h2,h3,.brand,.nav-links a,.nav-cta,.button,.floating-chip,.hero-availability,.project-details-button{font-family:"Space Grotesk",sans-serif}
+h1{font-weight:700;letter-spacing:-.065em;line-height:1.02}
+h2{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.12}
+h3{font-weight:600;letter-spacing:-.035em}
+.hero-lede,.about-copy p,.section-heading-row>p,.project-content>p,.timeline-item p,.contact-panel p{font-family:"Inter",sans-serif;letter-spacing:-.015em;line-height:1.85}
+.eyebrow,.section-kicker,.project-type,.timeline-label,.contact-overline,.code-lines,.code-top small,.hero-index,.scroll-cue,.strip-inner>span:first-child,.visual-caption{font-family:"DM Mono",monospace;letter-spacing:.055em}
+.nav-links a,.nav-cta{font-size:13px;font-weight:600;letter-spacing:-.02em}
+.button{font-size:13px;font-weight:600;letter-spacing:-.015em}
+.project-content h3,.skill-card h3,.timeline-item h3{font-family:"Space Grotesk",sans-serif;font-weight:600}
+.brand{font-weight:700;letter-spacing:-.075em}
+.hero-role{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.025em}
+.project-content>p,.skill-card p,.timeline-item p{font-size:13px}
+@media(max-width:650px){h1{letter-spacing:-.055em}h2{letter-spacing:-.045em}.hero-lede{font-size:14px}}
