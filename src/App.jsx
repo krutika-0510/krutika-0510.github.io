@@ -47,10 +47,7 @@ const skills = [
 ];
 
 function App() {
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem("portfolio-theme");
-    return saved ? saved === "dark" : true;
-  });
+  const [dark, setDark] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
   const [roleIndex, setRoleIndex] = useState(0);
@@ -127,9 +124,10 @@ function App() {
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> COMPUTER ENGINEERING STUDENT · INDIA</div>
-            <h1>Building software<br />with <span className="accent-text">purpose.</span></h1>
+            <h1>Hi, I’m Krutika.<br />I build with <span className="accent-text">purpose.</span></h1>
             <p className="hero-role" aria-live="polite">{roles[roleIndex]}<span className="typing-caret" /></p>
-            <p className="hero-lede">I'm Krutika — an aspiring software developer interested in full-stack engineering, backend systems and practical AI applications.</p>
+            <p className="hero-lede">Computer Engineering student, curious builder and aspiring software developer. I enjoy turning ideas into useful products while exploring full-stack engineering, backend systems and practical AI.</p>
+            <div className="hero-availability"><span className="availability-dot" /> OPEN TO INTERNSHIP & LEARNING OPPORTUNITIES</div>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
               <a className="button button-quiet" href="#contact">Get in touch <ArrowDown size={16} /></a>
