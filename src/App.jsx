@@ -10,7 +10,9 @@ const projects = [
     number: "01",
     name: "GroceryWise",
     type: "FEATURED · FULL-STACK / MOBILE",
-    description: "A household food-management application focused on making pantry tracking, shopping and meal planning more organised. Built as an evolving product, with a React Native app and an Express/MongoDB backend.",
+    description: "A household food-management product bringing pantry organisation, shopping and meal planning into one place. Built as an evolving full-stack project with a React Native app and an Express/MongoDB backend.",
+    focus: "Making everyday household food management more organised.",
+    highlights: ["Pantry and household workflows", "Shopping-list organisation", "React Native app + Express API"],
     tags: ["React Native", "Expo", "Node.js", "Express", "MongoDB"],
     link: "https://github.com/krutika-0510/GroceryWise",
     linkLabel: "View repository",
@@ -21,7 +23,9 @@ const projects = [
     number: "02",
     name: "CIVICLINK",
     type: "WEB APPLICATION",
-    description: "A project exploring how digital tools can make civic participation and community issue reporting more accessible.",
+    description: "A web project exploring how digital tools can make civic participation and community issue reporting more accessible.",
+    focus: "Exploring more approachable ways to connect people with civic issues.",
+    highlights: ["Community issue reporting concept", "Digital civic participation", "Web-focused user experience"],
     tags: ["Web Development", "JavaScript"],
     link: "https://github.com/krutika-0510/CIVICLINK",
     linkLabel: "View repository",
@@ -31,7 +35,9 @@ const projects = [
     number: "03",
     name: "Olympic Medal Analysis",
     type: "DATA ANALYSIS",
-    description: "A data-analysis project exploring Olympic medal data and presenting insights from historical sporting results.",
+    description: "A Python data-analysis project exploring Olympic medal records and uncovering patterns across historical sporting results.",
+    focus: "Turning historical sports data into clear, understandable insights.",
+    highlights: ["Olympic medal dataset exploration", "Python-based data analysis", "Historical trends and comparisons"],
     tags: ["Python", "Data Analysis"],
     link: "https://github.com/krutika-0510/Olympic-medal-analysis",
     linkLabel: "View repository",
@@ -225,6 +231,8 @@ function App() {
                 <div className="project-content">
                   <div className="project-type">{project.type}</div>
                   <h3>{project.name}</h3><p>{project.description}</p>
+                  <p className="project-focus"><span>PROJECT FOCUS</span>{project.focus}</p>
+                  <div className="project-highlights">{project.highlights.map(item => <span key={item}>{item}</span>)}</div>
                   <div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
                   <button className="project-details-button" onClick={() => setSelectedProject(project)}>Explore project <ArrowUpRight size={15} /></button>
                 </div>
@@ -275,6 +283,9 @@ function App() {
           <span className="project-type">{selectedProject.type} · PROJECT {selectedProject.number}</span>
           <h2 id="project-modal-title">{selectedProject.name}<span className="accent-text">.</span></h2>
           <p>{selectedProject.description}</p>
+          <div className="modal-focus"><span>PROJECT FOCUS</span><p>{selectedProject.focus}</p></div>
+          <h3 className="modal-subheading">What it explores</h3>
+          <ul className="modal-highlights">{selectedProject.highlights.map(item => <li key={item}>{item}</li>)}</ul>
           <div className="tag-row">{selectedProject.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
           <div className="modal-note"><Sparkles size={17} /> A learning project and ongoing work. Explore the repository for its current implementation and progress.</div>
           <a className="button button-primary" href={selectedProject.link} target="_blank" rel="noreferrer">View GitHub repository <ArrowUpRight size={16} /></a>
