@@ -1608,3 +1608,108 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   .journey-route-fill{transform:scaleY(1)!important}
 }
+
+
+/* Typography refinement — readable editorial scale across desktop and mobile */
+:root{
+  --display:'Manrope',sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'DM Mono',monospace;
+}
+body{
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:0;
+}
+.main-nav a,.header-contact{font-size:12px;letter-spacing:.7px}
+.wordmark{font-size:27px}
+.hero-meta,.hero-bottom,.section-index{font-size:11px;letter-spacing:1px}
+.intro-topline,.intro-bottomline{font-size:11px;letter-spacing:1.2px}
+.intro-eyebrow{font-size:11px;letter-spacing:2.2px}
+.intro-index{font-size:10px}
+.intro-mark-reg{font-size:14px}
+.hero-pretitle{font-size:12px;letter-spacing:1.5px}
+.hero-intro{font-size:18px;line-height:1.72;max-width:490px}
+.pill-button{font-size:12px;letter-spacing:.8px}
+.text-arrow{font-size:11px}
+.portrait-stamp{font-size:10px}
+.portrait-stamp span{font-size:17px}
+.portrait-caption{font-size:10px}
+.hero-side-note{font-size:10px}
+.marquee-track{font-size:clamp(21px,2.3vw,31px)}
+.about-copy p{font-size:16px;line-height:1.78}
+.about-copy .about-lead{font-size:23px;line-height:1.5}
+.about-facts span{font-size:10px}
+.work-heading p,.skills-heading p,.journey-heading p{font-size:15px;line-height:1.7}
+.project-topline{font-size:10px;letter-spacing:.8px}
+.project-info h3{font-size:clamp(28px,2.5vw,36px)}
+.project-info>p{font-size:15px;line-height:1.72}
+.project-info .project-detail{font-size:13px;line-height:1.65}
+.project-tags span{font:11px var(--mono);padding:8px 10px}
+.project-visit{font-size:11px;letter-spacing:.8px}
+.art-label,.art-number{font-size:10px}
+.grocery-card small,.grocery-card span{font-size:9px}
+.civic-top span,.data-chart>span{font-size:10px}
+.jewel-glass>span,.jewel-caption{font-size:10px}
+.skill-row h3{font-size:23px}
+.skill-no{font-size:11px}
+.skill-items span{font-size:11px;padding:9px 12px}
+.journey-route-rail .route-rail-label,.journey-route-rail .route-rail-foot{font-size:10px}
+.route-stop-labels{font-size:10px}
+.route-stop-labels b{font-size:11px}
+.journey-route .journey-item h3{font-size:clamp(21px,2vw,27px)}
+.journey-route .journey-item p,.journey-item p{font-size:15px;line-height:1.72}
+.journey-route .journey-item small{font-size:11px}
+.contact-bottom>p{font-size:15px;line-height:1.7}
+.contact-eyebrow{font-size:11px}
+.contact-links a{font-size:12px}
+.site-footer p,.site-footer>span,.site-footer>a:last-of-type{font-size:10px}
+
+/* Keep the mono face for concise labels only; use the warmer sans for reading. */
+.hero-meta,.hero-bottom,.section-index,.project-topline,.project-visit,
+.skill-no,.route-rail-label,.route-rail-foot,.route-stop-labels,
+.intro-topline,.intro-bottomline,.intro-eyebrow,.intro-index,
+.art-label,.art-number,.contact-eyebrow,.site-footer p,.site-footer>span{
+  font-family:'DM Mono',monospace;
+}
+@media(max-width:1000px){
+  .about-copy p{font-size:15px}
+  .work-heading p,.skills-heading p,.journey-heading p{font-size:14px}
+}
+@media(max-width:760px){
+  body{font-size:16px}
+  .main-nav a,.header-contact{font-size:12px}
+  .hero-meta,.hero-bottom,.section-index{font-size:10px}
+  .hero-pretitle{font-size:11px}
+  .hero-intro{font-size:16px;line-height:1.65}
+  .about-copy .about-lead{font-size:20px}
+  .about-copy p{font-size:15px;line-height:1.7}
+  .work-heading p,.skills-heading p,.journey-heading p{font-size:14px}
+  .project-topline{font-size:10px}
+  .project-info h3{font-size:27px}
+  .project-info>p{font-size:15px;line-height:1.68}
+  .project-info .project-detail{font-size:13px}
+  .project-tags span{font-size:10px;padding:7px 9px}
+  .project-visit{font-size:10px}
+  .skill-row h3{font-size:19px}
+  .skill-items span{font-size:10px;padding:7px 9px}
+  .journey-item h3,.journey-route .journey-item h3{font-size:18px}
+  .journey-item p,.journey-route .journey-item p{font-size:14px;line-height:1.65}
+  .journey-route .journey-item small{font-size:10px}
+  .contact-bottom>p{font-size:14px}
+  .site-footer p,.site-footer>span,.site-footer>a:last-of-type{font-size:9px}
+  .portrait-stamp{font-size:9px}
+  .portrait-caption{font-size:9px}
+}
+@media(max-width:480px){
+  .hero-intro{font-size:15px}
+  .section-index{font-size:9px}
+  .project-info h3{font-size:25px}
+  .project-info>p{font-size:14px}
+  .project-tags span{font-size:10px}
+  .skill-row h3{font-size:17px}
+  .skill-items span{font-size:10px}
+  .journey-item h3,.journey-route .journey-item h3{font-size:17px}
+  .journey-item p,.journey-route .journey-item p{font-size:14px}
+}
