@@ -30,6 +30,13 @@ const projects = [
     description: "Exploring Olympic medal records to find patterns across sporting history and make data easier to understand.",
     detail: "A Python data-analysis project focused on historical medal records, comparisons and communicating insights from a dataset.",
     tags: ["Python", "Data Analysis"], link: "https://github.com/krutika-0510/Olympic-medal-analysis", visual: "data"
+  },
+  {
+    number: "04", name: "AURELLE — Jewellery UI", category: "INTERACTIVE WEB DESIGN",
+    description: "A luxury jewellery experience shaped by editorial layouts, soft lavender tones and cinematic visual storytelling.",
+    detail: "Created for the Devharbour UI Design & Animation Challenge, exploring a cinematic hero, image-led collections, scroll reveals, hover interactions and responsive navigation.",
+    tags: ["HTML", "CSS", "JavaScript", "UI Animation"],
+    link: "https://github.com/krutika-0510/jewellery-ui-challenge", visual: "jewellery"
   }
 ];
 
@@ -53,6 +60,19 @@ function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
+      const intro = document.querySelector(".intro-screen");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" });
+      } else {
+        const opening = gsap.timeline({ defaults: { ease: "power3.out" } });
+        opening
+          .from(".intro-mark", { y: 45, opacity: 0, scale: .86, duration: .8 })
+          .from(".intro-rule", { scaleX: 0, transformOrigin: "left center", duration: .65 }, "-=.25")
+          .from(".intro-line", { y: 28, opacity: 0, duration: .7 }, "-=.3")
+          .from(".intro-topline span, .intro-bottomline span", { y: 12, opacity: 0, duration: .45, stagger: .08 }, "-=.4")
+          .to(".intro-center", { y: -24, opacity: 0, duration: .45, ease: "power2.in" }, "+=.25")
+          .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "power4.inOut", onComplete: () => gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" }) });
+      }
       gsap.to(".top-progress", { scaleX: 1, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: true } });
       gsap.from(".hero-kicker, .hero-title-line, .hero-intro, .hero-actions", {
         y: 42, opacity: 0, duration: 1.05, stagger: 0.12, ease: "power4.out", delay: 0.15
@@ -202,6 +222,11 @@ function App() {
 
   return (
     <div className="portfolio" ref={root}>
+      <div className="intro-screen" aria-hidden="true">
+        <div className="intro-topline"><span>KRUTIKA PARDULE</span><span>PORTFOLIO · 2026</span></div>
+        <div className="intro-center"><span className="intro-mark">KP<span>®</span></span><div className="intro-rule" /><p className="intro-line">A little curiosity.<br /><em>A lot of making.</em></p></div>
+        <div className="intro-bottomline"><span>DESIGNING · BUILDING · LEARNING</span><span>INDIA ↗</span></div>
+      </div>
       <div className="cursor-orb" aria-hidden="true" />
       <div className="top-progress" />
       <header className="site-header">
@@ -269,7 +294,8 @@ function App() {
                   <div className="project-art-grid" />
                   {project.visual === "grocery" ? <div className="art-grocery"><span className="art-label">EVERYDAY, SIMPLIFIED</span><div className="grocery-orbit"><i /><i /><i /><b>GW</b></div><div className="grocery-card"><small>YOUR HOUSEHOLD</small><strong>Good things<br />start here.</strong><span>PLAN · SHOP · ENJOY</span></div></div> :
                    project.visual === "civic" ? <div className="art-civic"><span className="art-label">COMMUNITY, CONNECTED</span><div className="civic-window"><div className="civic-top"><i /><i /><i /><span>CIVICLINK</span></div><strong>Your voice.<br /><em>Your community.</em></strong><div className="civic-lines"><i /><i /><i /></div><div className="civic-pin">↗</div></div></div> :
-                   <div className="art-data"><span className="art-label">A HISTORY IN NUMBERS</span><div className="data-orbit data-orbit-one" /><div className="data-orbit data-orbit-two" /><div className="data-chart"><span>MEDAL<br />INSIGHTS</span><div>{[34,58,43,76,52,91,67].map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div></div></div>}
+                   project.visual === "data" ? <div className="art-data"><span className="art-label">A HISTORY IN NUMBERS</span><div className="data-orbit data-orbit-one" /><div className="data-orbit data-orbit-two" /><div className="data-chart"><span>MEDAL<br />INSIGHTS</span><div>{[34,58,43,76,52,91,67].map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div></div></div> :
+                   <div className="art-jewellery"><span className="art-label">AURELLE · A WORLD OF JEWELLERY</span><div className="jewel-halo jewel-halo-one" /><div className="jewel-halo jewel-halo-two" /><div className="jewel-glass"><span>THE ART OF</span><strong>being<br /><em>you.</em></strong><i>✳</i></div><div className="jewel-gem"><i /><b /></div><span className="jewel-caption">MADE TO BE YOURS</span></div>}
                   <span className="art-number">{project.number} / 03</span>
                 </div>
                 <div className="project-info">
