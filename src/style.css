@@ -1713,3 +1713,175 @@ body{
   .journey-item h3,.journey-route .journey-item h3{font-size:17px}
   .journey-item p,.journey-route .journey-item p{font-size:14px}
 }
+
+
+/* SECOND READABILITY + SPACING PASS */
+:root{--section-space:clamp(58px,6vw,86px)}
+body{font-size:17px;line-height:1.68}
+.site-header{height:78px}
+.wordmark{font-size:29px}
+.wordmark span{font-size:12px}
+.main-nav a,.header-contact{font-size:13px;letter-spacing:.55px}
+.hero{min-height:min(690px,calc(100svh - 78px));padding-top:18px;padding-bottom:18px}
+.hero-main{margin:8px auto 8px;gap:2vw}
+.hero-title{font-size:clamp(76px,9.4vw,142px);line-height:.91}
+.hero-pretitle{font-size:14px;margin-bottom:18px}
+.hero-intro{font-size:19px;line-height:1.7;max-width:510px;margin:22px 0 22px}
+.pill-button{font-size:13px;padding:17px 24px}
+.text-arrow{font-size:13px}
+.hero-meta,.hero-bottom{font-size:12px}
+.hero-visual{min-height:380px}
+.portrait-stamp{font-size:10px}
+.portrait-caption,.hero-side-note{font-size:11px}
+.marquee{padding:16px 0}
+.marquee-track{font-size:clamp(24px,2.5vw,34px)}
+.about-section,.work-section,.skills-section,.journey-section,.contact-section,.process-section{
+  padding:var(--section-space) 6vw;
+}
+.section-index{font-size:12px;padding-bottom:14px}
+.about-layout{margin-top:42px;gap:5vw}
+.about-statement,.work-heading h2,.skills-heading h2,.journey-heading h2{
+  font-size:clamp(58px,6.4vw,92px);line-height:.98;
+}
+.about-copy .about-lead{font-size:24px;line-height:1.52}
+.about-copy p{font-size:17px;line-height:1.75}
+.about-facts{margin-top:24px;padding-top:16px;gap:36px}
+.about-facts strong{font-size:34px}
+.about-facts span{font-size:12px}
+.work-heading,.skills-heading,.journey-heading,.process-heading{
+  margin:38px 0 28px;gap:32px;
+}
+.work-heading p,.skills-heading p,.journey-heading p,.process-heading>p{
+  font-size:16px;line-height:1.7;max-width:390px;
+}
+.project-stack{gap:20px}
+.project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:285px}
+.project-info{padding:24px 25px 25px}
+.project-topline{font-size:11px}
+.project-info h3{font-size:clamp(29px,2.6vw,38px);margin:20px 0 10px}
+.project-info>p{font-size:16px;line-height:1.72}
+.project-info .project-detail{font-size:14px;line-height:1.65}
+.project-tags{gap:8px;margin:13px 0}
+.project-tags span{font-size:11px;padding:8px 10px}
+.project-visit{font-size:12px;padding-top:16px}
+.art-label,.art-number{font-size:11px}
+.grocery-card small,.grocery-card span,.civic-top span,.data-chart>span,
+.jewel-glass>span,.jewel-caption{font-size:10px}
+.work-foot{font-size:11px}
+.process-heading h2{font-size:clamp(54px,6.5vw,90px)}
+.process-demo{gap:20px}
+.process-tabs button{font-size:13px;padding:15px}
+.process-stage{padding:22px}
+.process-canvas{min-height:230px}
+.process-proof{margin-top:22px;padding-top:16px}
+.process-proof p{font-size:15px;line-height:1.7}
+.skills-list{margin-top:34px}
+.skill-row{padding:21px 0;gap:16px}
+.skill-no{font-size:12px}
+.skill-row h3{font-size:24px}
+.skill-items{gap:9px}
+.skill-items span{font-size:12px;padding:9px 12px}
+.journey-heading{margin-top:38px}
+.journey-list{margin-top:28px}
+.journey-route{margin-top:34px;gap:clamp(26px,4vw,64px)}
+.journey-route-rail{min-height:440px}
+.route-rail-label,.route-rail-foot,.route-stop-labels{font-size:11px}
+.route-stop-labels b{font-size:12px}
+.journey-route .journey-item{min-height:116px;padding:20px 0}
+.journey-route .journey-item h3{font-size:clamp(22px,2.1vw,29px)}
+.journey-route .journey-item p,.journey-item p{font-size:16px;line-height:1.72}
+.journey-route .journey-item small{font-size:12px}
+.journey-route .journey-symbol{width:46px;height:46px}
+.contact-eyebrow{font-size:12px;margin:26px 0 12px}
+.contact-big{font-size:clamp(68px,9.5vw,132px)}
+.contact-bottom{margin-top:22px;padding-top:16px}
+.contact-bottom>p{font-size:17px;line-height:1.7}
+.contact-links a{font-size:13px}
+.site-footer{min-height:70px;padding:18px 6vw}
+.site-footer p,.site-footer>span,.site-footer>a:last-of-type{font-size:11px}
+
+/* Tighten oversized gaps without making sections feel cramped. */
+.about-layout{align-items:start}
+.work-heading,.skills-heading,.journey-heading,.process-heading{align-items:end}
+.skills-list{margin-top:30px}
+.project-info{gap:0}
+.project-info h3{margin-top:17px}
+.journey-route .journey-list{margin-top:0}
+.contact-bottom{margin-top:18px}
+@media(max-width:1000px){
+ .hero{min-height:0}
+ .hero-visual{min-height:340px}
+ .about-section,.work-section,.skills-section,.journey-section,.contact-section,.process-section{padding:64px 5vw}
+ .about-layout{margin-top:32px;gap:28px}
+ .about-copy .about-lead{font-size:21px}
+ .about-copy p{font-size:16px}
+ .project-info>p{font-size:15px}
+ .skill-row h3{font-size:21px}
+}
+@media(max-width:760px){
+ .site-header{height:68px}
+ .wordmark{font-size:26px}
+ .hero{padding:18px 5vw 16px}
+ .hero-main{margin:14px auto 4px;gap:0}
+ .hero-title{font-size:clamp(68px,15vw,100px)}
+ .hero-pretitle{font-size:12px;margin-bottom:12px}
+ .hero-intro{font-size:17px;line-height:1.65;margin:15px 0 17px}
+ .hero-visual{min-height:300px;margin-top:0}
+ .hero-meta,.hero-bottom{font-size:10px}
+ .about-section,.work-section,.skills-section,.journey-section,.contact-section,.process-section{padding:54px 5vw}
+ .section-index{font-size:10px;padding-bottom:11px}
+ .about-layout{margin-top:25px;gap:20px}
+ .about-statement,.work-heading h2,.skills-heading h2,.journey-heading h2{font-size:clamp(48px,11vw,72px)}
+ .about-copy .about-lead{font-size:20px}
+ .about-copy p{font-size:15px;line-height:1.68}
+ .about-facts{margin-top:17px;padding-top:13px;gap:24px}
+ .about-facts strong{font-size:29px}
+ .about-facts span{font-size:10px}
+ .work-heading,.skills-heading,.journey-heading,.process-heading{margin:26px 0 19px}
+ .work-heading p,.skills-heading p,.journey-heading p,.process-heading>p{font-size:15px;line-height:1.65;margin-top:9px}
+ .project-stack{gap:15px}
+ .project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:245px}
+ .project-info{padding:19px}
+ .project-topline{font-size:10px}
+ .project-info h3{font-size:27px;margin:14px 0 8px}
+ .project-info>p{font-size:15px;line-height:1.65}
+ .project-info .project-detail{font-size:13px}
+ .project-tags span{font-size:10px;padding:7px 9px}
+ .project-visit{font-size:10px}
+ .process-heading h2{font-size:clamp(46px,11vw,68px)}
+ .process-demo{gap:12px}
+ .process-tabs button{font-size:11px;padding:11px 7px}
+ .process-stage{padding:15px}
+ .process-canvas{min-height:185px}
+ .process-proof p{font-size:14px}
+ .skills-list{margin-top:20px}
+ .skill-row{padding:15px 0;gap:9px}
+ .skill-row h3{font-size:18px}
+ .skill-no{font-size:10px}
+ .skill-items{gap:6px}
+ .skill-items span{font-size:10px;padding:7px 9px}
+ .journey-route{margin-top:20px}
+ .journey-route .journey-item{padding:16px 0}
+ .journey-route .journey-item h3,.journey-item h3{font-size:18px}
+ .journey-route .journey-item p,.journey-item p{font-size:14px;line-height:1.62}
+ .journey-route .journey-item small{font-size:10px}
+ .contact-eyebrow{font-size:10px;margin:20px 0 10px}
+ .contact-big{font-size:clamp(55px,13vw,84px)}
+ .contact-bottom{margin-top:16px;padding-top:13px}
+ .contact-bottom>p{font-size:15px}
+ .contact-links a{font-size:12px}
+ .site-footer{padding:15px 5vw;gap:9px}
+ .site-footer p,.site-footer>span,.site-footer>a:last-of-type{font-size:10px}
+}
+@media(max-width:480px){
+ .hero-title{font-size:clamp(62px,14.5vw,82px)}
+ .hero-intro{font-size:16px}
+ .about-copy .about-lead{font-size:19px}
+ .about-copy p{font-size:14px}
+ .project-info h3{font-size:25px}
+ .project-info>p{font-size:14px}
+ .project-info .project-detail{font-size:12px}
+ .skill-row h3{font-size:17px}
+ .journey-route .journey-item h3,.journey-item h3{font-size:17px}
+ .journey-route .journey-item p,.journey-item p{font-size:14px}
+}
