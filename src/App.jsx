@@ -51,6 +51,7 @@ function App() {
   const root = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(0);
+  const [activeProcess, setActiveProcess] = useState("shape");
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.85, anchors: true });
@@ -210,7 +211,7 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const nav = [{ label: "About", href: "#about" }, { label: "Work", href: "#work" }, { label: "Skills", href: "#skills" }, { label: "Journey", href: "#journey" }];
+  const nav = [{ label: "About", href: "#about" }, { label: "Work", href: "#work" }, { label: "Process", href: "#process" }, { label: "Skills", href: "#skills" }];
 
   return (
     <div className="portfolio" ref={root}>
@@ -259,14 +260,14 @@ function App() {
                 <span className="hero-title-line">I make</span>
                 <span className="hero-title-line title-outline">ideas work<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">Developer in progress. Curious by nature. I turn thoughtful ideas into useful digital experiences — one build at a time.</p>
+              <p className="hero-intro">I design and build thoughtful digital experiences—from the first rough idea to a responsive, working product. Clear process. Careful details. Real progress.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
                 <a className="text-arrow" href="#about">A LITTLE ABOUT ME <ArrowDownRight size={16} /></a>
               </div>
             </div>
             <div className="hero-visual">
-              <div className="portrait-backdrop" />
+              <div className="portrait-cross" aria-hidden="true"><i /><i /><i /><i /></div><div className="portrait-backdrop" />
               <div className="portrait-stamp">DESIGN<br />MEETS<br />LOGIC <span>✳</span></div>
               <div className="hero-portrait">
                 <img src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="3D illustrated student developer character working on a laptop" />
@@ -323,6 +324,28 @@ function App() {
           <div className="work-foot"><span>MORE EXPERIMENTS, MORE LEARNING.</span><a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer">ALL REPOSITORIES <ExternalLink size={14} /></a></div>
         </section>
 
+        <section className="process-section" id="process">
+          <div className="section-index reveal-up"><span>03 / HOW I BUILD</span><span>IDEA TO EXPERIENCE</span></div>
+          <div className="process-heading reveal-up"><h2>From rough<br />to <em>remarkable.</em></h2><p>Good work is not magic. It is a thoughtful process: understand the problem, shape the experience, then refine the details until everything feels right.</p></div>
+          <div className="process-demo reveal-up">
+            <div className="process-tabs" role="tablist" aria-label="Development process">
+              <button className={activeProcess === "shape" ? "is-active" : ""} onClick={() => setActiveProcess("shape")} role="tab" aria-selected={activeProcess === "shape"}><span>01</span> THE RAW IDEA</button>
+              <button className={activeProcess === "build" ? "is-active" : ""} onClick={() => setActiveProcess("build")} role="tab" aria-selected={activeProcess === "build"}><span>02</span> THE BUILD</button>
+              <button className={activeProcess === "polish" ? "is-active" : ""} onClick={() => setActiveProcess("polish")} role="tab" aria-selected={activeProcess === "polish"}><span>03</span> THE FINISH</button>
+            </div>
+            <div className={"process-stage stage-" + activeProcess}>
+              <div className="process-stage-top"><span>PROJECT WORKFLOW / 001</span><span>{activeProcess === "shape" ? "DISCOVER & DEFINE" : activeProcess === "build" ? "STRUCTURE & DEVELOP" : "REFINE & DELIVER"}</span></div>
+              <div className="process-canvas">
+                <div className="process-sketch"><span className="sketch-label">A THOUGHT</span><div className="sketch-circle" /><div className="sketch-line line-a" /><div className="sketch-line line-b" /><div className="sketch-line line-c" /><span className="sketch-note">make it useful ↗</span></div>
+                <div className="process-arrow">→</div>
+                <div className="process-product"><div className="product-top"><i /><i /><i /><span>{activeProcess === "shape" ? "IDEA BOARD" : activeProcess === "build" ? "IN PROGRESS" : "READY TO EXPLORE"}</span></div><div className="product-layout"><div className="product-sidebar"><b>KP.</b><i /><i /><i /><i /></div><div className="product-main"><small>{activeProcess === "shape" ? "THE PROBLEM" : activeProcess === "build" ? "THE EXPERIENCE" : "THE FINAL DETAIL"}</small><strong>{activeProcess === "shape" ? "Start with a real need." : activeProcess === "build" ? "Turn the plan into a product." : "Make every detail count."}</strong><div className="product-blocks"><i /><i /><i /></div><div className="product-cta">{activeProcess === "polish" ? "READY TO SHIP ↗" : activeProcess === "build" ? "BUILDING..." : "EXPLORE THE IDEA ↗"}</div></div></div></div>
+              </div>
+              <div className="process-stage-bottom"><strong>{activeProcess === "shape" ? "Clarity before code." : activeProcess === "build" ? "Thoughtful structure. Working features." : "A considered, responsive finish."}</strong><p>{activeProcess === "shape" ? "I begin by understanding who the product is for, what problem it solves and what a useful first version should do." : activeProcess === "build" ? "I organise the interface, connect the logic and build the core experience with maintainable, practical technology." : "I refine typography, spacing, colour, responsiveness and interactions—then test the experience across screen sizes."}</p></div>
+            </div>
+          </div>
+          <div className="process-proof"><span>MY STANDARD</span><p>Clear communication · Careful implementation · Honest progress · Details that respect the people using the product.</p></div>
+        </section>
+
         <section className="skills-section" id="skills">
           <div className="section-index reveal-up"><span>03 / THE TOOLKIT</span><span>ALWAYS LEARNING SOMETHING NEW</span></div>
           <div className="skills-heading reveal-up"><h2>Tools of the<br /><em>trade.</em></h2><p>I don't believe in knowing everything. I believe in staying curious, learning the right tools and using them with purpose.</p></div>
@@ -348,7 +371,7 @@ function App() {
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
           <h2 className="contact-big">Let's make<br /><em>something</em><br />meaningful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>I'm open to connecting about software development internships, collaborative projects and opportunities to learn.</p>
+            <p>Have an idea you want to bring to life? I’m open to discussing website and application projects, collaborations and development opportunities.</p>
             <div className="contact-links">
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LINKEDIN <ArrowUpRight size={15} /></a>
