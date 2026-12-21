@@ -7,7 +7,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 ::selection{background:var(--acid);color:var(--ink)}
 .portfolio{overflow:clip}
-.top-progress{position:fixed;z-index:30;inset:0 auto auto 0;width:0;height:3px;background:var(--acid)}
+.top-progress{position:fixed;z-index:30;inset:0 auto auto 0;width:100%;height:3px;background:var(--acid);transform:scaleX(0);transform-origin:left center}
 .site-header{height:78px;padding:0 5.4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;z-index:20;top:0;left:0;width:100%;color:var(--ink)}
 .wordmark{font:700 25px var(--display);letter-spacing:-2px}.wordmark span{font:500 10px var(--mono);vertical-align:top;margin-left:3px}
 .main-nav{display:flex;gap:36px}.main-nav a,.header-contact{font:10px var(--mono);text-transform:uppercase;letter-spacing:1px}
@@ -291,3 +291,59 @@ button{font:inherit}
 @keyframes gem-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
 @media(max-width:900px){.art-jewellery{min-height:300px}}
 @media(prefers-reduced-motion:reduce){.jewel-halo,.jewel-gem{animation:none!important}}
+
+
+/* Signature motion pass — layered reveals, depth and tactile interactions */
+html{scroll-padding-top:100px}
+.site-header{backdrop-filter:blur(0);transition:background .45s,backdrop-filter .45s}
+.site-header:has(.main-nav.is-open){background:rgba(241,239,233,.96)}
+.hero{isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;right:-12vw;top:18%;width:min(54vw,720px);aspect-ratio:1;border:1px solid rgba(139,113,157,.18);border-radius:50%;box-shadow:0 0 0 34px rgba(139,113,157,.035),0 0 0 68px rgba(139,113,157,.025);pointer-events:none;animation:hero-ring-turn 38s linear infinite}
+@keyframes hero-ring-turn{to{transform:rotate(360deg)}}
+.hero-title-line{clip-path:inset(0 0 0 0)}
+.hero-visual{transform-style:preserve-3d}
+.hero-portrait{transform:translateZ(35px);will-change:transform}
+.portrait-stamp,.portrait-caption,.hero-side-note{will-change:transform,opacity}
+.marquee{position:relative;overflow:hidden}
+.marquee:before,.marquee:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:8vw;pointer-events:none}
+.marquee:before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.marquee:after{right:0;background:linear-gradient(270deg,var(--ink),transparent)}
+.marquee-track{will-change:transform}
+.about-section,.work-section,.skills-section,.journey-section,.contact-section{position:relative;isolation:isolate}
+.about-statement,.work-heading h2,.skills-heading h2,.journey-heading h2{transform-style:preserve-3d;will-change:transform,opacity}
+.about-copy{position:relative}
+.about-copy:before{content:"";position:absolute;left:-28px;top:10px;width:1px;height:0;background:var(--plum);transition:height 1s}
+.about-copy:hover:before{height:88%}
+.project-panel{overflow:hidden}
+.project-art{overflow:hidden}
+.project-art:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.36) 48%,transparent 66%);transform:translateX(-130%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.project-panel:hover .project-art:before{transform:translateX(130%)}
+.project-art-grid{transition:background-position .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.project-panel:hover .project-art-grid{opacity:.72}
+.project-info h3{transition:letter-spacing .45s cubic-bezier(.2,.7,.2,1)}
+.project-panel:hover .project-info h3{letter-spacing:-1.5px}
+.project-tags span{transition:background .3s,color .3s,border-color .3s,transform .3s}
+.project-tags span:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-3px)}
+.art-jewellery{perspective:900px}
+.jewel-glass{transform-style:preserve-3d;animation:glass-breathe 6s ease-in-out infinite}
+.jewel-gem{animation:gem-float 4s ease-in-out infinite,gem-turn 9s linear infinite}
+.jewel-halo-one{animation:jewel-drift 12s ease-in-out infinite,halo-spin 26s linear infinite}
+.jewel-halo-two{animation:jewel-drift 17s ease-in-out infinite reverse,halo-spin 34s linear infinite reverse}
+@keyframes glass-breathe{0%,100%{translate:0 0;rotate:-7deg}50%{translate:0 -10px;rotate:-4deg}}
+@keyframes gem-turn{to{filter:drop-shadow(0 10px 13px rgba(91,67,130,.25)) hue-rotate(22deg)}}
+@keyframes halo-spin{to{rotate:360deg}}
+.skill-row{transform:translateZ(0)}
+.skill-items span{will-change:transform,opacity}
+.journey-item{position:relative}
+.journey-item:after{content:"";position:absolute;left:20px;bottom:-1px;width:0;height:1px;background:var(--plum);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.journey-item:hover:after{width:calc(100% - 20px)}
+.contact-section{overflow:hidden}
+.contact-section:before{content:"";position:absolute;right:-15vw;top:8%;width:48vw;aspect-ratio:1;border:1px solid rgba(32,32,29,.16);border-radius:50%;box-shadow:0 0 0 30px rgba(32,32,29,.035),0 0 0 60px rgba(32,32,29,.025);pointer-events:none}
+.contact-big,.contact-bottom{position:relative}
+.pill-button,.header-contact,.contact-links a{will-change:transform}
+@media(max-width:900px){.hero:after{width:70vw;right:-30vw;top:28%}.marquee:before,.marquee:after{width:4vw}}
+@media(max-width:650px){.hero:after{width:95vw;right:-48vw;top:38%}.about-copy:before{display:none}.contact-section:before{width:90vw;right:-45vw}}
+@media(prefers-reduced-motion:reduce){
+ .hero:after,.jewel-glass,.jewel-gem,.jewel-halo-one,.jewel-halo-two{animation:none!important}
+ .project-art:before{display:none}
+}
