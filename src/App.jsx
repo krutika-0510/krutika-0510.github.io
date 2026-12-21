@@ -147,6 +147,22 @@ function App() {
           scrollTrigger: { trigger: item, start: "top 89%", once: true }
         });
       });
+      gsap.fromTo(".journey-route-fill", { scaleY: 0 }, {
+        scaleY: 1, transformOrigin: "top center", ease: "none",
+        scrollTrigger: { trigger: ".journey-route", start: "top 72%", end: "bottom 72%", scrub: .7 }
+      });
+      gsap.utils.toArray(".journey-item").forEach((item, index) => {
+        gsap.fromTo(item.querySelector(".journey-symbol"),
+          { scale: .82, rotate: -12 },
+          { scale: 1, rotate: 0, duration: .7, ease: "back.out(1.7)",
+            scrollTrigger: { trigger: item, start: "top 78%", once: true } }
+        );
+        gsap.fromTo(item.querySelector(".journey-date"),
+          { x: -12, opacity: 0 },
+          { x: 0, opacity: 1, duration: .6, ease: "power2.out",
+            scrollTrigger: { trigger: item, start: "top 82%", once: true } }
+        );
+      });
       gsap.from(".contact-big", {
         y: 42, opacity: 0, duration: .85, ease: "power3.out",
         scrollTrigger: { trigger: ".contact-big", start: "top 88%", once: true }
