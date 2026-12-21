@@ -65,13 +65,21 @@ function App() {
         gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" });
       } else {
         const opening = gsap.timeline({ defaults: { ease: "power3.out" } });
+        gsap.set(".intro-orbit", { scale: .45, rotation: -35, opacity: 0 });
+        gsap.set(".intro-particle", { scale: 0, opacity: 0 });
         opening
-          .from(".intro-mark", { y: 45, opacity: 0, scale: .86, duration: .8 })
-          .from(".intro-rule", { scaleX: 0, transformOrigin: "left center", duration: .65 }, "-=.25")
-          .from(".intro-line", { y: 28, opacity: 0, duration: .7 }, "-=.3")
-          .from(".intro-topline span, .intro-bottomline span", { y: 12, opacity: 0, duration: .45, stagger: .08 }, "-=.4")
-          .to(".intro-center", { y: -24, opacity: 0, duration: .45, ease: "power2.in" }, "+=.25")
-          .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.05, ease: "power4.inOut", onComplete: () => gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" }) });
+          .from(".intro-wash", { opacity: 0, scale: .7, duration: 1.1 })
+          .to(".intro-orbit", { scale: 1, rotation: 0, opacity: 1, duration: 1.35, stagger: .12, ease: "power3.out" }, "-=.75")
+          .to(".intro-particle", { scale: 1, opacity: .8, duration: .55, stagger: .045, ease: "back.out(2)" }, "-=1")
+          .from(".intro-eyebrow", { y: 18, opacity: 0, duration: .55 }, "-=.75")
+          .from(".intro-mark", { y: 80, opacity: 0, scale: .72, rotateX: -35, transformPerspective: 900, duration: 1.15, ease: "power4.out" }, "-=.2")
+          .from(".intro-rule", { scaleX: 0, transformOrigin: "center", duration: .8 }, "-=.45")
+          .from(".intro-line", { y: 35, opacity: 0, filter: "blur(12px)", duration: .85 }, "-=.4")
+          .from(".intro-topline span, .intro-bottomline span", { y: 18, opacity: 0, duration: .5, stagger: .1 }, "-=.55")
+          .to(".intro-mark", { letterSpacing: "-.04em", duration: .65, ease: "power2.inOut" }, "+=.2")
+          .to(".intro-center", { y: -35, scale: .92, opacity: 0, filter: "blur(8px)", duration: .55, ease: "power2.in" }, "+=.3")
+          .to(".intro-orbit", { scale: 1.35, rotation: 25, opacity: 0, duration: .8, stagger: .04 }, "<")
+          .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.15, ease: "power4.inOut", onComplete: () => gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" }) });
       }
       gsap.to(".top-progress", { scaleX: 1, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: true } });
       gsap.from(".hero-kicker, .hero-title-line, .hero-intro, .hero-actions", {
@@ -253,7 +261,6 @@ function App() {
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
       tiltHandlers.forEach((cleanup) => cleanup());
-      magneticHandlers.forEach((cleanup) => cleanup());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -266,8 +273,11 @@ function App() {
   return (
     <div className="portfolio" ref={root}>
       <div className="intro-screen" aria-hidden="true">
+        <div className="intro-wash" />
+        <div className="intro-orbit intro-orbit-a" /><div className="intro-orbit intro-orbit-b" /><div className="intro-orbit intro-orbit-c" />
+        <span className="intro-particle particle-a" /><span className="intro-particle particle-b" /><span className="intro-particle particle-c" /><span className="intro-particle particle-d" /><span className="intro-particle particle-e" /><span className="intro-particle particle-f" /><span className="intro-particle particle-g" /><span className="intro-particle particle-h" />
         <div className="intro-topline"><span>KRUTIKA PARDULE</span><span>PORTFOLIO · 2026</span></div>
-        <div className="intro-center"><span className="intro-mark">KP<span>®</span></span><div className="intro-rule" /><p className="intro-line">A little curiosity.<br /><em>A lot of making.</em></p></div>
+        <div className="intro-center"><span className="intro-eyebrow">A DIGITAL INTRODUCTION · 001</span><span className="intro-mark">KP<span>®</span></span><div className="intro-rule" /><p className="intro-line">A little curiosity.<br /><em>A lot of making.</em></p></div>
         <div className="intro-bottomline"><span>DESIGNING · BUILDING · LEARNING</span><span>INDIA ↗</span></div>
       </div>
       <div className="cursor-orb" aria-hidden="true" />
