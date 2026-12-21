@@ -1,56 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 700" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 760" fill="none">
 <defs>
- <linearGradient id="skin" x1="170" y1="120" x2="310" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD9C2"/><stop offset=".55" stop-color="#F2B99B"/><stop offset="1" stop-color="#D98E79"/></linearGradient>
- <linearGradient id="hair" x1="140" y1="60" x2="365" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#382638"/><stop offset=".5" stop-color="#171522"/><stop offset="1" stop-color="#514052"/></linearGradient>
- <linearGradient id="jacket" x1="150" y1="280" x2="365" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#545078"/><stop offset=".5" stop-color="#292943"/><stop offset="1" stop-color="#171B30"/></linearGradient>
- <linearGradient id="shirt" x1="225" y1="280" x2="290" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8D9EA"/></linearGradient>
- <linearGradient id="pants" x1="185" y1="450" x2="340" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#343D60"/><stop offset="1" stop-color="#171D35"/></linearGradient>
- <linearGradient id="shoe" x1="170" y1="625" x2="360" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFC5DA"/></linearGradient>
- <filter id="shadow" x="70" y="30" width="390" height="660" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="13"/></filter>
+ <linearGradient id="skin" x1="225" y1="110" x2="390" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE4D3"/><stop offset=".58" stop-color="#F4BFA5"/><stop offset="1" stop-color="#D98E79"/></linearGradient>
+ <linearGradient id="hair" x1="185" y1="42" x2="450" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#5C3B61"/><stop offset=".45" stop-color="#241B35"/><stop offset="1" stop-color="#100F20"/></linearGradient>
+ <linearGradient id="jacket" x1="165" y1="320" x2="470" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#B99BFF"/><stop offset=".45" stop-color="#7758D6"/><stop offset="1" stop-color="#403078"/></linearGradient>
+ <linearGradient id="top" x1="280" y1="330" x2="350" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9FF"/><stop offset="1" stop-color="#D9D2F0"/></linearGradient>
+ <linearGradient id="trousers" x1="220" y1="525" x2="400" y2="730" gradientUnits="userSpaceOnUse"><stop stop-color="#37345F"/><stop offset="1" stop-color="#17172E"/></linearGradient>
+ <linearGradient id="shoe" x1="180" y1="700" x2="430" y2="748" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF"/><stop offset="1" stop-color="#B9B3D7"/></linearGradient>
+ <filter id="soft" x="70" y="20" width="480" height="730" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
+ <filter id="glow" x="70" y="20" width="480" height="730" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
-<ellipse cx="260" cy="665" rx="145" ry="19" fill="#050816" opacity=".35" filter="url(#shadow)"/>
-<!-- hair silhouette -->
-<path d="M151 158C145 77 194 35 261 36c83 0 126 57 117 145l-8 110c-5 43-32 68-55 72H190c-32-20-45-59-42-103l3-102Z" fill="url(#hair)"/>
+<ellipse cx="310" cy="727" rx="150" ry="20" fill="#9B73FF" opacity=".24" filter="url(#soft)"/>
+<!-- long wavy hair behind shoulders -->
+<path d="M174 174C164 72 232 28 313 30c99 2 157 67 137 176l-10 158c-4 58-35 105-79 113l-110-8c-54-16-77-61-79-120l2-175Z" fill="url(#hair)"/>
+<path d="M190 211c-42 83-30 204 8 268 17 29 12 68-13 91-35-26-54-78-49-138l8-156c3-44 18-78 46-105Zm245-9c40 75 36 198-1 265-18 33-10 71 14 93 36-30 49-85 40-147l-18-151c-5-30-17-48-35-60Z" fill="url(#hair)"/>
 <!-- legs -->
-<path d="m190 437-12 126c-2 27 4 51 18 75l36 8c14-7 19-20 14-36l-5-75 26-95-77-3Z" fill="url(#pants)"/>
-<path d="m277 438 18 117c4 25 17 43 29 61l-1 31c-20 12-44 7-56-7l-26-55-18-104 54-43Z" fill="url(#pants)"/>
-<path d="m177 625 52 5 19 28c4 8-2 16-12 17h-84c-13 0-19-10-12-20l37-30Z" fill="url(#shoe)"/>
-<path d="m292 614 37 2 28 30c8 9 3 19-9 20h-72c-12 0-19-9-13-19l29-33Z" fill="url(#shoe)"/>
-<path d="M151 659h94M271 654h88" stroke="#8B91AA" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="m236 518-9 111c-2 29-1 53 9 78l39 8c18-7 25-20 19-39l-1-75 34-91-91 8Z" fill="url(#trousers)"/>
+<path d="m347 516 23 112c6 27 20 48 35 69l-1 22c-20 14-47 9-60-7l-34-56-25-104 62-36Z" fill="url(#trousers)"/>
+<path d="m233 699 46 5 25 27c7 9 1 18-12 19h-91c-14 0-20-10-11-21l43-30Z" fill="url(#shoe)"/>
+<path d="m373 691 39 3 31 29c9 9 3 20-10 21h-78c-13 0-20-10-12-21l30-32Z" fill="url(#shoe)"/>
+<path d="M211 739h91m75-2h82" stroke="#8F88B5" stroke-width="4" stroke-linecap="round" opacity=".7"/>
 <!-- neck -->
-<path d="M226 226h67v77c-18 22-48 21-67 0v-77Z" fill="url(#skin)"/>
+<path d="M274 265h75v86c-21 25-55 25-75 0v-86Z" fill="url(#skin)"/>
 <!-- arms -->
-<path d="M177 291c-25 14-40 43-47 77l-24 101c-5 20 7 37 24 39 16 2 26-9 31-27l38-116-22-74Z" fill="url(#skin)"/>
-<path d="M331 291c24 15 40 43 46 77l23 100c5 21-7 38-24 40-16 2-26-10-31-28l-37-115 23-74Z" fill="url(#skin)"/>
-<!-- jacket torso -->
-<path d="M188 278c21-17 43-26 72-26 29 0 54 10 73 28l30 178c-38 28-157 29-209 0l34-180Z" fill="url(#jacket)"/>
-<path d="m230 267 30 31 29-31 23 15-19 166h-67l-19-166 23-15Z" fill="url(#shirt)"/>
-<path d="m230 267 30 31-15 31-30-45 15-17Zm59 0-29 31 15 31 30-45-16-17Z" fill="#777493"/>
-<path d="m214 286-22 15-24 151 40 11 25-148-19-29Zm92 0 22 15 24 151-40 11-25-148 19-29Z" fill="#25283F" stroke="#777493" stroke-width="2"/>
-<path d="m260 298-8 144" stroke="#B6B4D0" stroke-width="2" opacity=".7"/>
-<circle cx="283" cy="365" r="4" fill="#C6BDFB"/>
-<!-- hands -->
-<path d="M111 469c-8 8-10 23-3 31 7 8 20 8 27 0l13-20-14-19-23 8Zm260-1c9 8 11 23 4 31-7 8-20 8-27 0l-13-20 14-19 22 8Z" fill="url(#skin)"/>
+<path d="M215 337c-29 16-45 48-54 88l-23 105c-5 22 7 40 26 42 17 2 29-11 34-31l39-121-22-83Z" fill="url(#skin)"/>
+<path d="M405 337c29 16 45 48 54 88l23 105c5 22-7 40-26 42-17 2-29-11-34-31l-39-121 22-83Z" fill="url(#skin)"/>
+<!-- jacket and top -->
+<path d="M225 324c24-20 53-31 87-31s64 12 86 33l38 202c-48 34-199 35-250 0l39-204Z" fill="url(#jacket)"/>
+<path d="m278 310 34 36 34-36 29 19-23 183h-81l-22-183 29-19Z" fill="url(#top)"/>
+<path d="m278 310 34 36-18 39-35-55 19-20Zm68 0-34 36 18 39 35-55-19-20Z" fill="#8B73D4"/>
+<path d="m252 333-27 18-29 171 47 12 31-168-22-33Zm124 0 27 18 29 171-47 12-31-168 22-33Z" fill="#56429B" stroke="#D2C4FF" stroke-width="2"/>
+<path d="m312 346-9 163" stroke="#CFC4F4" stroke-width="2" opacity=".8"/>
+<circle cx="340" cy="421" r="5" fill="#F3E9FF"/>
+<!-- wrist cuff and hands -->
+<path d="m137 525 29 7-8 28-29-8Zm317 0-29 7 8 28 29-8Z" fill="#D8C8FF"/>
+<path d="M132 547c-10 9-12 25-3 34 9 9 24 8 32-1l15-23-17-20-27 10Zm356 0c10 9 12 25 3 34-9 9-24 8-32-1l-15-23 17-20 27 10Z" fill="url(#skin)"/>
 <!-- face -->
-<path d="M180 130c0-58 34-89 82-89 53 0 86 37 83 96l-5 61c-4 48-38 79-78 79-43 0-76-34-79-81l-3-66Z" fill="url(#skin)"/>
-<!-- hair framing and fringe -->
-<path d="M166 163c-17-74 18-125 75-135 60-11 117 28 123 94-22-8-39-27-50-46-18 28-60 43-111 40-7 27-20 43-37 47Z" fill="url(#hair)"/>
-<path d="M168 147c-22 54-11 124 16 155-30-4-49-35-49-79 0-42 7-72 33-104Zm190-5c21 55 12 124-16 158 31-6 49-37 47-82-1-38-9-69-31-94Z" fill="url(#hair)"/>
+<path d="M211 155c0-69 41-105 100-105 64 0 105 44 101 113l-5 77c-4 57-44 93-96 93-51 0-94-41-97-96l-3-82Z" fill="url(#skin)"/>
+<!-- fringe and hair cap -->
+<path d="M195 174C177 91 223 35 303 31c78-4 135 48 128 135-25-10-48-34-62-58-23 35-71 54-139 48-8 29-19 48-35 58Z" fill="url(#hair)"/>
+<path d="M205 158c-15 70-5 143 29 183-37-5-61-45-60-101 1-40 8-65 31-82Zm198-3c20 65 10 143-25 184 40-7 61-48 57-104-3-37-12-63-32-80Z" fill="url(#hair)"/>
+<path d="M218 79c24-27 54-39 91-39" stroke="#A77DAE" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+<path d="M392 99c14 25 18 55 15 82" stroke="#A77DAE" stroke-width="7" stroke-linecap="round" opacity=".42"/>
 <!-- ears -->
-<ellipse cx="174" cy="180" rx="13" ry="21" fill="#E9A78E"/><ellipse cx="351" cy="180" rx="13" ry="21" fill="#E9A78E"/>
-<!-- eyes -->
-<path d="M202 174c11-12 27-12 38 0-10 13-27 14-38 0Z" fill="#fff"/><ellipse cx="222" cy="175" rx="7" ry="9" fill="#49313A"/><circle cx="224" cy="171" r="3" fill="#fff"/>
-<path d="M282 174c11-12 27-12 38 0-10 13-27 14-38 0Z" fill="#fff"/><ellipse cx="302" cy="175" rx="7" ry="9" fill="#49313A"/><circle cx="304" cy="171" r="3" fill="#fff"/>
-<path d="M199 158c12-8 28-8 40-1m39 0c13-7 29-7 41 1" stroke="#38252F" stroke-width="5" stroke-linecap="round"/>
-<!-- nose, smile, blush -->
-<path d="m259 183-5 23 9 2" stroke="#CB8C78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M244 224c10 10 25 10 36 0" stroke="#A94E62" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="198" cy="207" rx="15" ry="7" fill="#E98E91" opacity=".25"/><ellipse cx="320" cy="207" rx="15" ry="7" fill="#E98E91" opacity=".25"/>
-<!-- hair shine -->
-<path d="M185 92c16-32 45-48 77-48" stroke="#8D718F" stroke-width="7" stroke-linecap="round" opacity=".45"/>
-<path d="M352 113c12 28 12 65 5 91" stroke="#8D718F" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-<!-- accessories -->
-<circle cx="174" cy="194" r="5" fill="#C6BDFB"/><circle cx="351" cy="194" r="5" fill="#C6BDFB"/>
-<path d="M307 302v48" stroke="#B7A6FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-<path d="M182 478h164" stroke="#727B9D" stroke-width="2" opacity=".35"/>
+<ellipse cx="207" cy="211" rx="15" ry="23" fill="#E9AD94"/><ellipse cx="414" cy="211" rx="15" ry="23" fill="#E9AD94"/>
+<!-- expressive eyes -->
+<path d="M240 202c13-14 33-14 47 0-12 17-34 17-47 0Z" fill="#fff"/><ellipse cx="265" cy="202" rx="8" ry="10" fill="#443044"/><circle cx="268" cy="198" r="3.5" fill="#fff"/>
+<path d="M331 202c13-14 33-14 47 0-12 17-34 17-47 0Z" fill="#fff"/><ellipse cx="356" cy="202" rx="8" ry="10" fill="#443044"/><circle cx="359" cy="198" r="3.5" fill="#fff"/>
+<path d="M236 183c14-9 35-10 51-2m39 0c16-8 37-7 51 2" stroke="#38243B" stroke-width="6" stroke-linecap="round"/>
+<!-- nose and smile -->
+<path d="m306 215-6 26 11 2" stroke="#CB8D7A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287 260c13 13 32 13 45 0" stroke="#A84E68" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="235" cy="244" rx="18" ry="9" fill="#ED8D9B" opacity=".32"/><ellipse cx="383" cy="244" rx="18" ry="9" fill="#ED8D9B" opacity=".32"/>
+<!-- little earrings -->
+<circle cx="207" cy="235" r="6" fill="#F1D6FF"/><circle cx="414" cy="235" r="6" fill="#F1D6FF"/>
+<!-- laptop/tablet held at side -->
+<g transform="translate(390 455) rotate(-8)"><rect x="0" y="0" width="70" height="51" rx="7" fill="#17172D" stroke="#C8B4FF" stroke-width="3"/><rect x="7" y="7" width="56" height="36" rx="3" fill="#2D2754"/><path d="M19 19h17m-17 8h29m-29 8h20" stroke="#BCA3FF" stroke-width="3" stroke-linecap="round"/><path d="M-4 53h79l-9 9H5l-9-9Z" fill="#C6B7FF"/></g>
 </svg>
