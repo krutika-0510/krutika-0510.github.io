@@ -226,14 +226,14 @@ function App() {
             <span className="intro-eyebrow">A CREATIVE MIND IN THE MAKING</span>
             <h2 className="intro-display"><span>Curiosity</span><em>in motion.</em></h2>
             <div className="intro-rule" />
-            <p className="intro-line">I’m Krutika —<br /><em>developer, dreamer, doer.</em></p>
+            <p className="intro-line">I’m Krutika —<br /><em>developer in the making.</em></p>
             <span className="intro-index">COMPUTER ENGINEERING · INDIA · 001</span>
           </div>
           <div className="intro-character-wrap">
             <div className="intro-character-orbit" />
             <div className="intro-character-glow" />
             <img className="intro-character" src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="" />
-            <span className="intro-character-note">DESIGN × DEVELOPMENT</span>
+            <span className="intro-character-note">DESIGN · DEVELOPMENT · DETAIL</span>
           </div>
         </div>
         <div className="intro-bottomline"><span>CODE · CURIOSITY · CREATION</span><span>WELCOME TO MY WORLD <b>↓</b></span></div>
@@ -257,13 +257,13 @@ function App() {
             <div className="hero-copy">
               <p className="hero-pretitle hero-title-line">HELLO, I'M KRUTIKA.</p>
               <h1 className="hero-title">
-                <span className="hero-title-line">I make</span>
-                <span className="hero-title-line title-outline">ideas work<span className="title-period">.</span></span>
+                <span className="hero-title-line">I turn</span>
+                <span className="hero-title-line title-outline">ideas real<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">I design and build thoughtful digital experiences—from the first rough idea to a responsive, working product. Clear process. Careful details. Real progress.</p>
+              <p className="hero-intro">I create websites and applications with thoughtful design, clear structure and reliable code—taking ideas from an early sketch towards a useful digital product.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
-                <a className="text-arrow" href="#about">A LITTLE ABOUT ME <ArrowDownRight size={16} /></a>
+                <a className="text-arrow" href="#about">GET TO KNOW ME <ArrowDownRight size={16} /></a>
               </div>
             </div>
             <div className="hero-visual">
@@ -276,7 +276,7 @@ function App() {
               <span className="hero-side-note">SCROLL TO DISCOVER ↓</span>
             </div>
           </div>
-          <div className="hero-bottom"><span>BASED IN INDIA</span><span>BUILDING WITH CURIOSITY ↘</span><span>2026 — {new Date().getFullYear()}</span></div>
+          <div className="hero-bottom"><span>BASED IN INDIA</span><span>DESIGNING WITH INTENTION ↘</span><span>2026 — {new Date().getFullYear()}</span></div>
         </section>
 
         <section className="marquee" aria-label="What I love building">
@@ -284,13 +284,13 @@ function App() {
         </section>
 
         <section className="about-section" id="about">
-          <div className="section-index reveal-up"><span>01 / ABOUT</span><span>A WORK IN PROGRESS, BY DESIGN.</span></div>
+          <div className="section-index reveal-up"><span>01 / ABOUT</span><span>CURIOUS BY NATURE. CAREFUL BY PRACTICE.</span></div>
           <div className="about-layout">
             <h2 className="about-statement reveal-up">Curiosity is where<br />every good <em>build</em><br />begins<span>.</span></h2>
             <div className="about-copy reveal-up">
               <span className="small-star">✳</span>
-              <p className="about-lead">I'm a Computer Engineering student who enjoys taking an idea from “what if?” to something people can actually use.</p>
-              <p>I’m learning by building — exploring frontend experiences, backend systems and the space where technology meets everyday problems. I care about making software feel clear, considered and genuinely useful.</p>
+              <p className="about-lead">I’m a Computer Engineering student who enjoys turning everyday problems and ambitious ideas into digital experiences people can actually use.</p>
+              <p>I’m growing through hands-on projects across frontend development, backend systems and mobile experiences. I value clear communication, thoughtful decisions and the small details that make software easier to use.</p>
               <div className="about-facts"><div><strong>04</strong><span>FEATURED PROJECTS</span></div><div><strong>01</strong><span>CURIOUS MIND</span></div></div>
             </div>
           </div>
@@ -347,7 +347,7 @@ function App() {
         </section>
 
         <section className="skills-section" id="skills">
-          <div className="section-index reveal-up"><span>03 / THE TOOLKIT</span><span>ALWAYS LEARNING SOMETHING NEW</span></div>
+          <div className="section-index reveal-up"><span>04 / THE TOOLKIT</span><span>ALWAYS LEARNING SOMETHING NEW</span></div>
           <div className="skills-heading reveal-up"><h2>Tools of the<br /><em>trade.</em></h2><p>I don't believe in knowing everything. I believe in staying curious, learning the right tools and using them with purpose.</p></div>
           <div className="skills-list">
             {skillGroups.map(({number,title,icon:Icon,items}) => <div className="skill-row" key={number}>
@@ -357,8 +357,8 @@ function App() {
         </section>
 
         <section className="journey-section" id="journey">
-          <div className="section-index reveal-up"><span>04 / THE JOURNEY</span><span>SMALL STEPS. REAL PROGRESS.</span></div>
-          <div className="journey-heading reveal-up"><h2>Learning by<br /><em>doing.</em></h2><p>The path so far — and plenty still ahead.</p></div>
+          <div className="section-index reveal-up"><span>05 / THE JOURNEY</span><span>SMALL STEPS. REAL PROGRESS.</span></div>
+          <div className="journey-heading reveal-up"><h2>Learning by<br /><em>doing.</em></h2><p>A few milestones that reflect how I learn, practise and keep improving.</p></div>
           <div className="journey-list">
             <article className="journey-item reveal-up"><span className="journey-date">CURRENT</span><div className="journey-symbol"><GraduationCap /></div><div><small>EDUCATION</small><h3>Computer Engineering</h3><p>TE / Semester V · VIVA Institute of Technology</p></div><span className="journey-kind">STUDENT</span></article>
             <article className="journey-item reveal-up"><span className="journey-date">DEC 2026</span><div className="journey-symbol"><BriefcaseBusiness /></div><div><small>VIRTUAL EXPERIENCE</small><h3>Deloitte Australia — Technology Job Simulation</h3><p>Completed Python telemetry JSON conversion and ISO timestamp processing tasks; all 3 local tests passed.</p><a href="https://www.theforage.com/" target="_blank" rel="noreferrer">VIEW FORAGE <ArrowUpRight size={13} /></a></div><span className="journey-kind">SIMULATION</span></article>
@@ -367,11 +367,11 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="contact-top section-index"><span>05 / SAY HELLO</span><span>GOOD THINGS START WITH A CONVERSATION.</span></div>
+          <div className="contact-top section-index"><span>06 / SAY HELLO</span><span>GOOD THINGS START WITH A CONVERSATION.</span></div>
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
           <h2 className="contact-big">Let's make<br /><em>something</em><br />meaningful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>Have an idea you want to bring to life? I’m open to discussing website and application projects, collaborations and development opportunities.</p>
+            <p>Have a website or application idea? Let’s talk about the problem, the people it should help and what a useful first version could look like.</p>
             <div className="contact-links">
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LINKEDIN <ArrowUpRight size={15} /></a>
