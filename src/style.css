@@ -347,3 +347,21 @@ html{scroll-padding-top:100px}
  .hero:after,.jewel-glass,.jewel-gem,.jewel-halo-one,.jewel-halo-two{animation:none!important}
  .project-art:before{display:none}
 }
+
+
+/* Cinematic portfolio opening */
+.intro-screen{isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#463751 0%,#30283a 42%,#211d29 100%)}
+.intro-wash{position:absolute;z-index:-1;width:min(70vw,850px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(182,160,201,.28),rgba(215,243,106,.055) 44%,transparent 70%);filter:blur(12px)}
+.intro-orbit{position:absolute;z-index:0;left:50%;top:50%;width:min(57vw,690px);aspect-ratio:1;border:1px solid rgba(215,243,106,.24);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.intro-orbit-a{width:min(62vw,760px);border-style:dashed;border-color:rgba(241,239,233,.16)}
+.intro-orbit-b{width:min(48vw,580px);border-color:rgba(182,160,201,.5);transform:translate(-50%,-50%) rotateX(66deg) rotate(-28deg)}
+.intro-orbit-c{width:min(39vw,470px);border-color:rgba(215,243,106,.32);transform:translate(-50%,-50%) rotateX(66deg) rotate(35deg)}
+.intro-center{min-width:min(70vw,700px)}
+.intro-eyebrow{font:8px var(--mono);letter-spacing:3px;color:rgba(241,239,233,.55);margin-bottom:27px}
+.intro-mark{text-shadow:0 12px 65px rgba(215,243,106,.16);transform-style:preserve-3d}
+.intro-rule{position:relative}
+.intro-rule:after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 18px var(--acid)}
+.intro-particle{position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;background:var(--acid);box-shadow:0 0 16px rgba(215,243,106,.8)}
+.particle-a{left:20%;top:25%}.particle-b{left:76%;top:22%;width:3px;height:3px}.particle-c{left:15%;top:70%;width:4px;height:4px}.particle-d{left:83%;top:67%}.particle-e{left:32%;top:15%;width:3px;height:3px}.particle-f{left:68%;top:82%;width:3px;height:3px}.particle-g{left:88%;top:43%;width:4px;height:4px}.particle-h{left:10%;top:46%;width:3px;height:3px}
+@media(max-width:650px){.intro-orbit-a{width:94vw}.intro-orbit-b{width:78vw}.intro-orbit-c{width:64vw}.intro-eyebrow{font-size:7px;letter-spacing:2px}.intro-center{min-width:0}}
+@media(prefers-reduced-motion:reduce){.intro-wash,.intro-orbit,.intro-particle{display:none}}
