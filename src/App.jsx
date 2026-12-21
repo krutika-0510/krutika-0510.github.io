@@ -85,6 +85,36 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const shell = document.querySelector(".site-shell");
+    if (!shell) return;
+    const move = event => {
+      const x = event.clientX / Math.max(window.innerWidth, 1);
+      const y = event.clientY / Math.max(window.innerHeight, 1);
+      shell.style.setProperty("--pointer-x", `${x * 100}%`);
+      shell.style.setProperty("--pointer-y", `${y * 100}%`);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll("main section[id]");
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("section-in-view");
+          document.querySelectorAll(".nav-links a").forEach(link => {
+            link.classList.toggle("section-active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { threshold: 0.28 });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const updateProgress = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
