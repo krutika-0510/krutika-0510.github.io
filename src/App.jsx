@@ -179,6 +179,42 @@ function App() {
           });
         }
       }
+      // A final, continuous scroll-story layer: subtle movement across every
+      // remaining section, with restrained staggered entrances at the end.
+      gsap.utils.toArray(".about-facts > div").forEach((el, i) => {
+        gsap.from(el, {
+          y: 34, opacity: 0, duration: .8, delay: i * .12, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+      gsap.from(".work-foot", {
+        y: 28, opacity: 0, duration: .8, ease: "power3.out",
+        scrollTrigger: { trigger: ".work-foot", start: "top 90%", once: true }
+      });
+      gsap.from(".contact-bottom > *", {
+        y: 38, opacity: 0, duration: .9, stagger: .16, ease: "power3.out",
+        scrollTrigger: { trigger: ".contact-bottom", start: "top 84%", once: true }
+      });
+      gsap.from(".site-footer > *", {
+        y: 18, opacity: 0, duration: .65, stagger: .1, ease: "power2.out",
+        scrollTrigger: { trigger: ".site-footer", start: "top 94%", once: true }
+      });
+      gsap.to(".hero:before", {
+        yPercent: 22, rotation: 10, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.25 }
+      });
+      gsap.utils.toArray(".about-section, .work-section, .skills-section, .journey-section, .contact-section").forEach((section, i) => {
+        const index = section.querySelector(".section-index");
+        if (index) gsap.to(index, {
+          x: i % 2 ? 12 : -12, opacity: .72, ease: "none",
+          scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1.4 }
+        });
+      });
+      gsap.to(".site-footer", {
+        backgroundPosition: "100% 50%", ease: "none",
+        scrollTrigger: { trigger: ".site-footer", start: "top bottom", end: "bottom bottom", scrub: 1 }
+      });
+
       gsap.from(".contact-big", {
         y: 90, opacity: 0, duration: 1.1, ease: "power4.out",
         scrollTrigger: { trigger: ".contact-section", start: "top 72%", once: true }
