@@ -103,162 +103,60 @@ function App() {
       gsap.fromTo(".hero-title-line", { clipPath: "inset(0 0 100% 0)" }, {
         clipPath: "inset(0 0 0% 0)", duration: 1.05, stagger: .13, delay: .18, ease: "power4.out"
       });
-      gsap.utils.toArray(".reveal-up").forEach(el => {
+      // Deliberate motion hierarchy: one strong entrance per content group,
+      // light parallax only in the hero, and restrained reveals as sections arrive.
+      gsap.utils.toArray(".reveal-up").forEach((el) => {
         gsap.from(el, {
-          y: 65, opacity: 0, duration: 0.95, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true }
-        });
-      });
-      gsap.utils.toArray(".skill-row").forEach((el, i) => {
-        gsap.from(el, {
-          x: i % 2 ? 45 : -45, opacity: 0, duration: 0.8, ease: "power3.out",
+          y: 28, opacity: 0, duration: .72, ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true }
         });
       });
-      gsap.utils.toArray(".about-statement, .work-heading h2, .skills-heading h2, .journey-heading h2").forEach((el) => {
-        gsap.fromTo(el, { y: 70, rotateX: -12, transformOrigin: "50% 100%", opacity: 0 }, {
-          y: 0, rotateX: 0, opacity: 1, duration: 1.15, ease: "power4.out",
-          scrollTrigger: { trigger: el, start: "top 84%", once: true }
-        });
+      gsap.from(".hero-visual", {
+        y: 18, opacity: 0, duration: 1.05, delay: .25, ease: "power3.out"
       });
-      gsap.utils.toArray(".project-panel").forEach((el, i) => {
-        gsap.from(el, {
-          y: 55, opacity: 0, rotate: i % 2 ? 1.5 : -1.5, duration: 0.9, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 84%", once: true }
-        });
+      gsap.to(".top-progress", {
+        scaleX: 1, transformOrigin: "left center", ease: "none",
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: .6 }
       });
       gsap.to(".marquee-track", {
-        xPercent: -28, ease: "none",
-        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1 }
+        xPercent: -18, ease: "none",
+        scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1.2 }
       });
       gsap.to(".hero-visual", {
-        yPercent: 13, rotate: 2, ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+        yPercent: 7, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.5 }
       });
-      gsap.to(".portrait-backdrop", {
-        scale: 1.16, rotate: 22, ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
-      });
-      gsap.fromTo(".hero-portrait img", { y: 0 }, {
-        y: -18, ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
-      });
-      gsap.utils.toArray(".section-index").forEach((el) => {
-        gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, {
-          clipPath: "inset(0 0 0% 0)", duration: 1, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 90%", once: true }
+      gsap.utils.toArray(".project-panel").forEach((panel, i) => {
+        gsap.from(panel, {
+          y: 34, opacity: 0, duration: .78, delay: (i % 2) * .08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: panel, start: "top 88%", once: true }
         });
       });
-      gsap.utils.toArray(".project-art").forEach((el) => {
-        gsap.fromTo(el, { clipPath: "inset(12% 12% 12% 12%)" }, {
-          clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut",
-          scrollTrigger: { trigger: el, start: "top 82%", once: true }
+      gsap.utils.toArray(".skill-row").forEach((row, i) => {
+        gsap.from(row, {
+          x: i % 2 ? 18 : -18, opacity: 0, duration: .65,
+          ease: "power2.out",
+          scrollTrigger: { trigger: row, start: "top 90%", once: true }
         });
       });
-      gsap.utils.toArray(".journey-item").forEach((el, i) => {
-        gsap.fromTo(el, { clipPath: "inset(0 0 0 100%)", x: 24 }, {
-          clipPath: "inset(0 0 0 0)", x: 0, duration: .85, delay: i * .06,
-          ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      gsap.utils.toArray(".journey-item").forEach((item) => {
+        gsap.from(item, {
+          y: 24, opacity: 0, duration: .68, ease: "power2.out",
+          scrollTrigger: { trigger: item, start: "top 89%", once: true }
         });
       });
-      if (window.matchMedia("(min-width: 901px)").matches) {
-        const track = document.querySelector(".project-stack");
-        const panels = gsap.utils.toArray(".project-panel");
-        if (track && panels.length > 1) {
-          const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .82);
-          gsap.to(track, {
-            x: () => -distance(), ease: "none",
-            scrollTrigger: {
-              trigger: ".project-track", start: "top 18%", end: () => "+=" + distance(),
-              pin: true, scrub: 1, invalidateOnRefresh: true
-            }
-          });
-          gsap.fromTo(".project-panel", { scale: .94 }, {
-            scale: 1, stagger: .08, ease: "none",
-            scrollTrigger: { trigger: ".project-track", start: "top 18%", end: () => "+=" + distance(), scrub: 1 }
-          });
-        }
-      }
-      // A final, continuous scroll-story layer: subtle movement across every
-      // remaining section, with restrained staggered entrances at the end.
-      gsap.utils.toArray(".about-facts > div").forEach((el, i) => {
-        gsap.from(el, {
-          y: 34, opacity: 0, duration: .8, delay: i * .12, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true }
-        });
-      });
-      gsap.from(".work-foot", {
-        y: 28, opacity: 0, duration: .8, ease: "power3.out",
-        scrollTrigger: { trigger: ".work-foot", start: "top 90%", once: true }
-      });
-      gsap.from(".contact-bottom > *", {
-        y: 38, opacity: 0, duration: .9, stagger: .16, ease: "power3.out",
-        scrollTrigger: { trigger: ".contact-bottom", start: "top 84%", once: true }
-      });
-      gsap.from(".site-footer > *", {
-        y: 18, opacity: 0, duration: .65, stagger: .1, ease: "power2.out",
-        scrollTrigger: { trigger: ".site-footer", start: "top 94%", once: true }
-      });
-      gsap.to(".hero:before", {
-        yPercent: 22, rotation: 10, ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.25 }
-      });
-      gsap.utils.toArray(".about-section, .work-section, .skills-section, .journey-section, .contact-section").forEach((section, i) => {
-        const index = section.querySelector(".section-index");
-        if (index) gsap.to(index, {
-          x: i % 2 ? 12 : -12, opacity: .72, ease: "none",
-          scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1.4 }
-        });
-      });
-      gsap.to(".site-footer", {
-        backgroundPosition: "100% 50%", ease: "none",
-        scrollTrigger: { trigger: ".site-footer", start: "top bottom", end: "bottom bottom", scrub: 1 }
-      });
-
       gsap.from(".contact-big", {
-        y: 90, opacity: 0, duration: 1.1, ease: "power4.out",
-        scrollTrigger: { trigger: ".contact-section", start: "top 72%", once: true }
+        y: 42, opacity: 0, duration: .85, ease: "power3.out",
+        scrollTrigger: { trigger: ".contact-big", start: "top 88%", once: true }
       });
-      gsap.utils.toArray(".project-panel").forEach((panel) => {
-        const bits = panel.querySelectorAll(".project-topline, .project-info h3, .project-info > p, .project-tags span, .project-visit");
-        gsap.from(bits, {
-          y: 26, opacity: 0, duration: .65, stagger: .055, ease: "power3.out",
-          scrollTrigger: { trigger: panel, start: "top 78%", once: true }
-        });
+      gsap.from(".contact-bottom", {
+        y: 24, opacity: 0, duration: .7, ease: "power2.out",
+        scrollTrigger: { trigger: ".contact-bottom", start: "top 90%", once: true }
       });
-      gsap.utils.toArray(".skill-items span").forEach((el, i) => {
-        gsap.from(el, {
-          scale: .72, y: 12, opacity: 0, duration: .45, delay: (i % 5) * .045, ease: "back.out(1.7)",
-          scrollTrigger: { trigger: el.closest(".skill-row"), start: "top 82%", once: true }
-        });
-      });
-      gsap.utils.toArray(".journey-symbol").forEach((el) => {
-        gsap.fromTo(el, { scale: .4, rotate: -35 }, {
-          scale: 1, rotate: 0, duration: .8, ease: "back.out(1.8)",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true }
-        });
-      });
-      gsap.from(".contact-links a", {
-        y: 35, opacity: 0, rotate: 3, duration: .7, stagger: .12, ease: "power3.out",
-        scrollTrigger: { trigger: ".contact-links", start: "top 88%", once: true }
-      });
-      gsap.to(".contact-section", {
-        backgroundColor: "#c9e75c", ease: "none",
-        scrollTrigger: { trigger: ".contact-section", start: "top bottom", end: "top top", scrub: 1 }
-      });
-      gsap.to(".project-art-grid", {
-        backgroundPosition: "70px 70px", ease: "none",
-        scrollTrigger: { trigger: ".work-section", start: "top bottom", end: "bottom top", scrub: 1 }
-      });
-      gsap.utils.toArray(".grocery-orbit").forEach((el) => {
-        gsap.to(el, { rotation: "+=180", ease: "none", scrollTrigger: {
-          trigger: el, start: "top bottom", end: "bottom top", scrub: 1
-        }});
-      });
-      gsap.utils.toArray(".data-orbit").forEach((el, i) => {
-        gsap.to(el, { rotation: i ? "+=45" : "-=55", scale: i ? 1.08 : .94, ease: "none", scrollTrigger: {
-          trigger: el, start: "top bottom", end: "bottom top", scrub: 1
-        }});
+      gsap.from(".site-footer", {
+        y: 16, opacity: 0, duration: .65, ease: "power2.out",
+        scrollTrigger: { trigger: ".site-footer", start: "top 96%", once: true }
       });
     }, root);
 
