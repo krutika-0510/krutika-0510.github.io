@@ -273,12 +273,13 @@ function App() {
   return (
     <div className="portfolio" ref={root}>
       <div className="intro-screen" aria-hidden="true">
-        <div className="intro-wash" />
+        <div className="intro-grain" /><div className="intro-wash" />
         <div className="intro-orbit intro-orbit-a" /><div className="intro-orbit intro-orbit-b" /><div className="intro-orbit intro-orbit-c" />
         <span className="intro-particle particle-a" /><span className="intro-particle particle-b" /><span className="intro-particle particle-c" /><span className="intro-particle particle-d" /><span className="intro-particle particle-e" /><span className="intro-particle particle-f" /><span className="intro-particle particle-g" /><span className="intro-particle particle-h" />
-        <div className="intro-topline"><span>KRUTIKA PARDULE</span><span>PORTFOLIO · 2026</span></div>
-        <div className="intro-center"><span className="intro-eyebrow">A DIGITAL INTRODUCTION · 001</span><span className="intro-mark">KP<span>®</span></span><div className="intro-rule" /><p className="intro-line">A little curiosity.<br /><em>A lot of making.</em></p></div>
-        <div className="intro-bottomline"><span>DESIGNING · BUILDING · LEARNING</span><span>INDIA ↗</span></div>
+        <div className="intro-topline"><span>KRUTIKA PARDULE <i>®</i></span><span>INDEPENDENT DIGITAL PORTFOLIO · 2026</span></div>
+        <div className="intro-center"><span className="intro-eyebrow">ENGINEERING MEETS IMAGINATION</span><span className="intro-mark">K<span className="intro-mark-second">P</span><span className="intro-mark-reg">®</span></span><div className="intro-rule" /><p className="intro-line">Ideas, in motion.<br /><em>Made with intention.</em></p><span className="intro-index">PORTFOLIO / 001 — 005</span></div>
+        <div className="intro-bottomline"><span>CODE · CURIOSITY · CREATION</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+        <div className="intro-edge-note">A CREATIVE DEVELOPER IN THE MAKING</div>
       </div>
       <div className="cursor-orb" aria-hidden="true" />
       <div className="top-progress" />
