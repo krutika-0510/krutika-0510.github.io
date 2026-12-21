@@ -237,3 +237,43 @@ button{font:inherit}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .intro-screen{display:none!important}.cursor-orb{display:none!important}
 }
+
+
+/* Cinematic character-led opening — revised after visual feedback */
+.intro-screen{background:#171321;padding:30px 6vw 26px}
+.intro-grid-glow{position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(226,211,239,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(226,211,239,.12) 1px,transparent 1px);background-size:90px 90px;mask-image:radial-gradient(ellipse at 55% 50%,black,transparent 72%)}
+.intro-scene{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2vw;width:min(1180px,100%);margin:auto;min-height:min(70vh,720px)}
+.intro-copy{position:relative;z-index:4;text-align:left;display:flex;align-items:flex-start;flex-direction:column}
+.intro-eyebrow{font:9px var(--mono);letter-spacing:3px;color:var(--acid);margin-bottom:25px}
+.intro-display{font:800 clamp(65px,9vw,132px)/.86 var(--display);letter-spacing:-.095em;margin:0;display:flex;flex-direction:column;overflow:hidden;color:#f7f1ed}
+.intro-display span{display:block}
+.intro-display em{font:italic 500 1.05em/.95 var(--serif);letter-spacing:-.07em;color:#cbb5dd;margin-left:.2em}
+.intro-rule{width:145px;height:1px;background:linear-gradient(90deg,var(--acid),rgba(214,238,131,0));margin:36px 0 22px}
+.intro-line{font:500 clamp(18px,2vw,26px)/1.35 var(--display);letter-spacing:-.5px;text-align:left;margin:0;color:#f7f1ed}
+.intro-line em{font:italic 500 1.03em var(--serif);color:#cbb5dd}
+.intro-index{font:8px var(--mono);letter-spacing:1.6px;color:rgba(247,241,237,.42);margin-top:30px}
+.intro-character-wrap{position:relative;min-height:530px;display:grid;place-items:end center;isolation:isolate}
+.intro-character-glow{position:absolute;z-index:-1;width:min(40vw,480px);aspect-ratio:1;bottom:7%;border-radius:50%;background:radial-gradient(circle,rgba(166,132,193,.42),rgba(110,80,135,.15) 48%,transparent 72%);filter:blur(12px)}
+.intro-character-orbit{position:absolute;z-index:-1;width:min(39vw,460px);aspect-ratio:1;bottom:7%;border:1px solid rgba(214,238,131,.32);border-radius:50%;transform:scaleX(.76) rotate(-28deg);box-shadow:0 0 0 24px rgba(203,181,221,.035),0 0 0 50px rgba(203,181,221,.025)}
+.intro-character{position:relative;z-index:2;width:min(100%,510px);height:530px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 30px 45px rgba(5,3,12,.45))}
+.intro-character-note{position:absolute;right:-2%;top:47%;writing-mode:vertical-rl;font:8px var(--mono);letter-spacing:2px;color:rgba(247,241,237,.48)}
+.intro-bottomline{position:relative;z-index:4}
+.intro-edge-note{right:22px;color:rgba(247,241,237,.25)}
+.hero-portrait{width:min(37vw,470px);max-height:560px;align-items:flex-end}
+.hero-portrait img{width:100%;height:min(540px,55vw);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 28px 26px rgba(43,31,50,.18))}
+.portrait-backdrop{background:radial-gradient(circle at 50% 40%,#e6d9ed,#c5afd3 72%,#a38bad)}
+@media(max-width:1000px){
+ .intro-scene{grid-template-columns:1fr .9fr;gap:0}.intro-display{font-size:clamp(58px,8vw,95px)}
+ .intro-character-wrap{min-height:460px}.intro-character{height:460px}.intro-character-note{right:0}
+}
+@media(max-width:720px){
+ .intro-screen{padding:24px 22px 22px}.intro-topline,.intro-bottomline{font-size:7px;letter-spacing:.6px}
+ .intro-scene{grid-template-columns:1fr;min-height:0;gap:0;align-content:center;padding:35px 0 10px}
+ .intro-copy{align-items:center;text-align:center}.intro-eyebrow{font-size:7px;letter-spacing:1.6px;margin-bottom:18px}
+ .intro-display{font-size:clamp(54px,14vw,82px);text-align:center}.intro-display em{margin-left:0}
+ .intro-rule{margin:20px 0 14px;width:95px}.intro-line{text-align:center;font-size:17px}.intro-index{font-size:7px;margin-top:16px}
+ .intro-character-wrap{min-height:245px;margin-top:-5px}.intro-character{height:270px;width:min(88vw,330px)}
+ .intro-character-glow,.intro-character-orbit{width:75vw;bottom:0}.intro-character-note{right:0;top:40%;font-size:6px}
+ .intro-bottomline{font-size:6px}.intro-edge-note{display:none}
+ .hero-portrait{width:min(84vw,370px);max-height:390px}.hero-portrait img{height:390px}
+}
