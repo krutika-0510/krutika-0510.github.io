@@ -688,3 +688,110 @@ body{background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   .hero:before,.project-art-grid,.site-footer{background-position:initial!important}
 }
+
+
+/* Compact, readable final layout pass */
+:root{--muted:#625b66;--line:rgba(48,37,56,.19)}
+body{font-size:16px;line-height:1.65}
+.site-header{height:76px}
+.main-nav{gap:28px}
+.main-nav a,.header-contact{font-size:11px}
+.hero{min-height:calc(100svh - 76px);padding:30px 7vw 18px}
+.hero-main{margin:12px auto 18px;gap:3vw}
+.hero-pretitle{font-size:12px;margin-bottom:18px}
+.hero-intro{font-size:17px;line-height:1.68;margin:24px 0 20px}
+.hero-meta,.hero-bottom,.section-index{font-size:11px;letter-spacing:1px}
+.pill-button{font-size:11px;padding:14px 18px}
+.text-arrow{font-size:11px}
+.hero-visual{min-height:480px}
+.portrait-caption,.portrait-stamp,.hero-side-note{font-size:10px}
+.marquee{padding:17px 0}
+.about-section,.work-section,.skills-section,.journey-section,.contact-section{padding:76px 7vw}
+.section-index{padding-bottom:13px}
+.about-layout{gap:5vw;margin-top:42px}
+.about-copy{padding-left:22px}
+.about-copy p{font-size:16px;line-height:1.72}
+.about-copy .about-lead{font-size:21px;line-height:1.45}
+.about-facts{gap:34px;margin-top:24px;padding-top:16px}
+.about-facts span{font-size:10px}
+.work-heading,.skills-heading,.journey-heading{gap:30px;margin:46px 0 30px}
+.work-heading p,.skills-heading p,.journey-heading p{font-size:15px;line-height:1.65}
+.project-stack{gap:18px}
+.project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:300px}
+.art-label{font-size:10px;top:18px;left:18px}
+.art-number{font-size:10px}
+.project-info{padding:22px 24px 24px}
+.project-topline{font-size:10px}
+.project-info h3{margin:22px 0 10px}
+.project-info>p{font-size:15px;line-height:1.65}
+.project-tags{gap:7px;margin:10px 0}
+.project-tags span{font-size:10px;padding:6px 9px}
+.project-info .project-detail{font-size:13px;line-height:1.6}
+.project-visit{font-size:11px;padding-top:15px}
+.work-foot{margin-top:20px;font-size:10px}
+.skills-list{margin-top:42px}
+.skill-row{gap:15px;padding:20px 0}
+.skill-no{font-size:11px}
+.skill-row h3{font-size:21px}
+.skill-items span{font-size:11px;padding:7px 10px}
+.journey-item{padding:20px 0;gap:16px}
+.journey-date,.journey-kind,.journey-item small{font-size:10px}
+.journey-item h3{font-size:20px}
+.journey-item p{font-size:15px;line-height:1.65}
+.journey-item a{font-size:11px}
+.contact-eyebrow{font-size:12px}
+.contact-big{margin:24px 0 28px}
+.contact-bottom{gap:28px}
+.contact-bottom>p{font-size:16px;line-height:1.7}
+.contact-links a{font-size:11px;padding:12px 14px}
+.site-footer{padding:22px 7vw;gap:18px}
+.site-footer p,.site-footer>a:last-of-type,.site-footer>span{font-size:10px;letter-spacing:.8px}
+.intro-topline,.intro-bottomline{font-size:10px}
+.intro-eyebrow{font-size:11px}
+.intro-index{font-size:10px}
+.intro-character-note,.intro-edge-note{font-size:9px}
+.intro-line{font-size:clamp(20px,2.2vw,27px)}
+.jewel-halo{animation-duration:20s}
+.jewel-gem{animation-duration:6s}
+.project-panel{transition:box-shadow .45s ease,border-color .35s ease}
+@media(max-width:900px){
+ .about-section,.work-section,.skills-section,.journey-section,.contact-section{padding:64px 6vw}
+ .about-layout{margin-top:34px}
+ .work-heading,.skills-heading,.journey-heading{margin:38px 0 26px}
+}
+@media(max-width:720px){
+ body{font-size:15px}
+ .site-header{height:68px;padding:0 5vw}
+ .hero{min-height:auto;padding:26px 6vw 18px}
+ .hero-main{margin:24px auto 18px;gap:10px}
+ .hero-pretitle{font-size:11px;margin-bottom:15px}
+ .hero-intro{font-size:16px;margin:20px 0 18px}
+ .hero-meta,.hero-bottom{font-size:10px}
+ .section-index{font-size:10px;letter-spacing:.55px}
+ .about-section,.work-section,.skills-section,.journey-section,.contact-section{padding:52px 6vw}
+ .about-layout{gap:24px;margin-top:28px}
+ .about-copy p{font-size:15px}
+ .about-copy .about-lead{font-size:19px}
+ .work-heading,.skills-heading,.journey-heading{margin:30px 0 22px;gap:16px}
+ .work-heading p,.skills-heading p,.journey-heading p{font-size:14px}
+ .project-stack{gap:14px}
+ .project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:250px}
+ .project-info{padding:18px}
+ .project-info>p{font-size:14px}
+ .project-info .project-detail{font-size:12px}
+ .project-tags span{font-size:10px}
+ .work-foot{font-size:9px}
+ .skills-list{margin-top:28px}
+ .skill-row{padding:17px 0;gap:10px}
+ .skill-row h3{font-size:17px}
+ .skill-items span{font-size:10px}
+ .journey-item{padding:16px 0;gap:10px}
+ .journey-item h3{font-size:17px}
+ .journey-item p{font-size:14px}
+ .contact-links a{font-size:10px;padding:10px 11px}
+ .site-footer{padding:20px 6vw;gap:10px}
+ .site-footer p,.site-footer>a:last-of-type,.site-footer>span{font-size:9px}
+ .intro-topline,.intro-bottomline{font-size:9px;letter-spacing:.8px}
+ .intro-eyebrow,.intro-index{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.jewel-halo,.jewel-gem{animation:none!important}}
