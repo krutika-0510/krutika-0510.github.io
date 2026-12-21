@@ -132,9 +132,65 @@ function App() {
         y: 90, opacity: 0, duration: 1.1, ease: "power4.out",
         scrollTrigger: { trigger: ".contact-section", start: "top 72%", once: true }
       });
+      gsap.to(".project-art-grid", {
+        backgroundPosition: "70px 70px", ease: "none",
+        scrollTrigger: { trigger: ".work-section", start: "top bottom", end: "bottom top", scrub: 1 }
+      });
+      gsap.utils.toArray(".grocery-orbit").forEach((el) => {
+        gsap.to(el, { rotation: "+=180", ease: "none", scrollTrigger: {
+          trigger: el, start: "top bottom", end: "bottom top", scrub: 1
+        }});
+      });
+      gsap.utils.toArray(".data-orbit").forEach((el, i) => {
+        gsap.to(el, { rotation: i ? "+=45" : "-=55", scale: i ? 1.08 : .94, ease: "none", scrollTrigger: {
+          trigger: el, start: "top bottom", end: "bottom top", scrub: 1
+        }});
+      });
     }, root);
 
+    const cursor = document.querySelector(".cursor-orb");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onPointerMove = (event) => {
+      if (!cursor || !finePointer || reduceMotion) return;
+      gsap.to(cursor, { x: event.clientX, y: event.clientY, duration: .22, ease: "power3.out", overwrite: true });
+      const target = event.target.closest("a, button, .project-panel");
+      cursor.classList.toggle("is-active", Boolean(target));
+    };
+    const onPointerDown = () => cursor?.classList.add("is-pressed");
+    const onPointerUp = () => cursor?.classList.remove("is-pressed");
+    if (finePointer && !reduceMotion) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointerup", onPointerUp);
+    }
+
+    const panels = gsap.utils.toArray(".project-panel");
+    const tiltHandlers = panels.map((panel) => {
+      const art = panel.querySelector(".project-art");
+      const move = (event) => {
+        if (!finePointer || reduceMotion || !art) return;
+        const bounds = panel.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        gsap.to(art, { rotateY: x * 7, rotateX: y * -6, transformPerspective: 1100, duration: .45, ease: "power2.out", overwrite: true });
+      };
+      const leave = () => {
+        if (art) gsap.to(art, { rotateY: 0, rotateX: 0, duration: .65, ease: "power3.out", overwrite: true });
+      };
+      panel.addEventListener("pointermove", move);
+      panel.addEventListener("pointerleave", leave);
+      return () => {
+        panel.removeEventListener("pointermove", move);
+        panel.removeEventListener("pointerleave", leave);
+      };
+    });
+
     return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointerup", onPointerUp);
+      tiltHandlers.forEach((cleanup) => cleanup());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -146,6 +202,7 @@ function App() {
 
   return (
     <div className="portfolio" ref={root}>
+      <div className="cursor-orb" aria-hidden="true" />
       <div className="top-progress" />
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu}>KP<span>®</span></a>
