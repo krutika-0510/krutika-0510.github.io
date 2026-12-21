@@ -260,7 +260,7 @@ function App() {
                 <span className="hero-title-line">I turn</span>
                 <span className="hero-title-line title-outline">ideas real<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">I create websites and applications with thoughtful design, clear structure and reliable code—taking ideas from an early sketch towards a useful digital product.</p>
+              <p className="hero-intro">Computer Engineering student building thoughtful web and mobile products—from the first problem sketch to working interfaces, backend logic and polished interactions.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
                 <a className="text-arrow" href="#about">GET TO KNOW ME <ArrowDownRight size={16} /></a>
@@ -290,8 +290,8 @@ function App() {
             <div className="about-copy reveal-up">
               <span className="small-star">✳</span>
               <p className="about-lead">I’m a Computer Engineering student who enjoys turning everyday problems and ambitious ideas into digital experiences people can actually use.</p>
-              <p>I’m growing through hands-on projects across frontend development, backend systems and mobile experiences. I value clear communication, thoughtful decisions and the small details that make software easier to use.</p>
-              <div className="about-facts"><div><strong>04</strong><span>FEATURED PROJECTS</span></div><div><strong>01</strong><span>CURIOUS MIND</span></div></div>
+              <p>I’m developing my skills through real builds across frontend interfaces, backend systems, mobile apps and data projects. I enjoy learning by shipping, testing and improving—not just collecting tools.</p>
+              <div className="about-facts"><div><strong>8.21</strong><span>B.E. CGPA · VIVA</span></div><div><strong>86.20%</strong><span>DIPLOMA · THAKUR POLYTECHNIC</span></div></div><a className="profile-link" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={16} /> MORE ABOUT MY JOURNEY ON LINKEDIN <ArrowUpRight size={15} /></a>
             </div>
           </div>
         </section>
@@ -308,7 +308,7 @@ function App() {
                    project.visual === "civic" ? <div className="art-civic"><span className="art-label">COMMUNITY, CONNECTED</span><div className="civic-window"><div className="civic-top"><i /><i /><i /><span>CIVICLINK</span></div><strong>Your voice.<br /><em>Your community.</em></strong><div className="civic-lines"><i /><i /><i /></div><div className="civic-pin">↗</div></div></div> :
                    project.visual === "data" ? <div className="art-data"><span className="art-label">A HISTORY IN NUMBERS</span><div className="data-orbit data-orbit-one" /><div className="data-orbit data-orbit-two" /><div className="data-chart"><span>MEDAL<br />INSIGHTS</span><div>{[34,58,43,76,52,91,67].map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div></div></div> :
                    <div className="art-jewellery"><span className="art-label">AURELLE · A WORLD OF JEWELLERY</span><div className="jewel-halo jewel-halo-one" /><div className="jewel-halo jewel-halo-two" /><div className="jewel-glass"><span>THE ART OF</span><strong>being<br /><em>you.</em></strong><i>✳</i></div><div className="jewel-gem"><i /><b /></div><span className="jewel-caption">MADE TO BE YOURS</span></div>}
-                  <span className="art-number">{project.number} / 04</span>
+                  <span className="art-number">{project.number} / 04</span><span className="project-visual-note">ILLUSTRATIVE PROJECT PREVIEW</span>
                 </div>
                 <div className="project-info">
                   <div className="project-topline"><span>{project.category}</span><span>0{index+1} — 04</span></div>
@@ -361,8 +361,8 @@ function App() {
           <div className="journey-heading reveal-up"><h2>Learning by<br /><em>doing.</em></h2><p>A few milestones that reflect how I learn, practise and keep improving.</p></div>
           <div className="journey-list">
             <article className="journey-item reveal-up"><span className="journey-date">CURRENT</span><div className="journey-symbol"><GraduationCap /></div><div><small>EDUCATION</small><h3>Computer Engineering</h3><p>TE / Semester V · VIVA Institute of Technology</p></div><span className="journey-kind">STUDENT</span></article>
-            <article className="journey-item reveal-up"><span className="journey-date">DEC 2026</span><div className="journey-symbol"><BriefcaseBusiness /></div><div><small>VIRTUAL EXPERIENCE</small><h3>Deloitte Australia — Technology Job Simulation</h3><p>Completed Python telemetry JSON conversion and ISO timestamp processing tasks; all 3 local tests passed.</p><a href="https://www.theforage.com/" target="_blank" rel="noreferrer">VIEW FORAGE <ArrowUpRight size={13} /></a></div><span className="journey-kind">SIMULATION</span></article>
-            <article className="journey-item reveal-up"><span className="journey-date">ONGOING</span><div className="journey-symbol"><Award /></div><div><small>CERTIFICATIONS & LEARNING</small><h3>Building strong foundations</h3><p>CodSoft Python Internship · Cisco Python Essentials 1 · edQuest MERN, Machine Learning & Problem Solving (30 hours).</p></div><span className="journey-kind">LEARNING</span></article>
+            <article className="journey-item reveal-up"><span className="journey-date">DEC 2026</span><div className="journey-symbol"><BriefcaseBusiness /></div><div><small>VIRTUAL EXPERIENCE</small><h3>Deloitte Australia — Technology Job Simulation</h3><p>Worked with Python to convert telemetry JSON data and ISO 8601 timestamps into epoch milliseconds, then proposed a dashboard approach. Completed all 3 local tests.</p><a href="https://www.theforage.com/" target="_blank" rel="noreferrer">VIEW FORAGE <ArrowUpRight size={13} /></a></div><span className="journey-kind">SIMULATION</span></article>
+            <article className="journey-item reveal-up"><span className="journey-date">2022 — 2025</span><div className="journey-symbol"><GraduationCap /></div><div><small>EDUCATION · DIPLOMA</small><h3>Computer Engineering</h3><p>Thakur Polytechnic · First Class Distinction · 86.20%.</p></div><span className="journey-kind">COMPLETED</span></article><article className="journey-item reveal-up"><span className="journey-date">2026</span><div className="journey-symbol"><Award /></div><div><small>CERTIFICATIONS & PRACTICE</small><h3>Learning through building</h3><p>CodSoft Python Internship (February 2026) · Cisco Python Essentials 1 · edQuest MERN Stack Developer and Decode Problem Solving · Machine Learning learning track (30 hours).</p><p className="journey-projects">PYTHON PRACTICE: Calculator · Contact Manager · To-Do Manager · Password Generator · Rock Paper Scissors.</p></div><span className="journey-kind">CERTIFICATES</span></article>
           </div>
         </section>
 
