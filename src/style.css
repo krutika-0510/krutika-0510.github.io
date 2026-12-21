@@ -1536,3 +1536,75 @@ body{overflow-x:hidden}
   .portrait-backdrop,.portrait-cross i{animation:none!important}
   .project-art:after{display:none}
 }
+
+
+/* Immersive route chapter — a scroll-led story inspired by interactive event pages */
+.journey-route{
+  display:grid;
+  grid-template-columns:minmax(130px,.28fr) minmax(0,1fr);
+  gap:clamp(28px,6vw,92px);
+  margin-top:clamp(28px,4vw,52px);
+  align-items:stretch;
+}
+.journey-route-rail{
+  position:sticky;
+  top:112px;
+  align-self:start;
+  min-height:490px;
+  display:grid;
+  grid-template-columns:18px 1fr;
+  grid-template-rows:auto 1fr auto;
+  column-gap:15px;
+  padding:10px 0 16px;
+}
+.route-rail-label,.route-rail-foot{
+  grid-column:1 / -1;
+  font:8px var(--mono);
+  letter-spacing:1.5px;
+  color:#687286;
+}
+.route-line{
+  position:relative;
+  grid-column:1;
+  grid-row:2;
+  width:1px;
+  margin:22px auto;
+  background:rgba(64,86,217,.18);
+}
+.route-line:before,.route-line:after{
+  content:"";
+  position:absolute;left:50%;width:7px;height:7px;border-radius:50%;
+  border:1px solid #4056d9;background:#f0f2fa;transform:translateX(-50%);
+}
+.route-line:before{top:0}.route-line:after{bottom:0}
+.journey-route-fill{
+  position:absolute;left:0;top:0;width:2px;height:100%;
+  background:linear-gradient(180deg,#4056d9,#ff8964);
+  transform:scaleY(0);transform-origin:top center;
+}
+.route-stop-labels{
+  grid-column:2;grid-row:2;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:12px 0;
+  font:8px var(--mono);letter-spacing:1px;color:#9aa2b4;
+}
+.route-stop-labels span{display:flex;flex-direction:column;gap:5px}
+.route-stop-labels b{font-size:9px;font-weight:600;color:#18243b;letter-spacing:.8px}
+.route-rail-foot{align-self:end;color:#4056d9}
+.journey-route .journey-list{margin-top:0}
+.journey-route .journey-item{min-height:132px;padding:24px 0}
+.journey-route .journey-item:first-child{border-top:0}
+.journey-route .journey-symbol{width:42px;height:42px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.journey-route .journey-item:hover .journey-symbol{box-shadow:0 12px 28px rgba(64,86,217,.16)}
+.journey-route .journey-item small{letter-spacing:1.6px}
+.journey-route .journey-item h3{font-size:clamp(18px,2vw,25px)}
+.journey-route .journey-item p{max-width:620px}
+@media(max-width:760px){
+  .journey-route{display:block;margin-top:22px}
+  .journey-route-rail{display:none}
+  .journey-route .journey-item{min-height:0;padding:18px 0}
+  .journey-route .journey-item:first-child{border-top:1px solid rgba(24,36,59,.14)}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-route-fill{transform:scaleY(1)!important}
+}
