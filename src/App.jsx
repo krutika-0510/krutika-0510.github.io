@@ -65,21 +65,29 @@ function App() {
         gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" });
       } else {
         const opening = gsap.timeline({ defaults: { ease: "power3.out" } });
-        gsap.set(".intro-orbit", { scale: .45, rotation: -35, opacity: 0 });
+        gsap.set(".intro-orbit", { scale: .2, rotation: -70, opacity: 0 });
         gsap.set(".intro-particle", { scale: 0, opacity: 0 });
+        gsap.set(".intro-character", { yPercent: 28, opacity: 0, rotate: 7, scale: .82, transformOrigin: "50% 100%" });
+        gsap.set(".intro-display span, .intro-display em", { yPercent: 115, rotateX: -65, opacity: 0, transformOrigin: "50% 100%" });
         opening
-          .from(".intro-wash", { opacity: 0, scale: .7, duration: 1.1 })
-          .to(".intro-orbit", { scale: 1, rotation: 0, opacity: 1, duration: 1.35, stagger: .12, ease: "power3.out" }, "-=.75")
-          .to(".intro-particle", { scale: 1, opacity: .8, duration: .55, stagger: .045, ease: "back.out(2)" }, "-=1")
-          .from(".intro-eyebrow", { y: 18, opacity: 0, duration: .55 }, "-=.75")
-          .from(".intro-mark", { y: 80, opacity: 0, scale: .72, rotateX: -35, transformPerspective: 900, duration: 1.15, ease: "power4.out" }, "-=.2")
-          .from(".intro-rule", { scaleX: 0, transformOrigin: "center", duration: .8 }, "-=.45")
-          .from(".intro-line", { y: 35, opacity: 0, filter: "blur(12px)", duration: .85 }, "-=.4")
-          .from(".intro-topline span, .intro-bottomline span", { y: 18, opacity: 0, duration: .5, stagger: .1 }, "-=.55")
-          .to(".intro-mark", { letterSpacing: "-.04em", duration: .65, ease: "power2.inOut" }, "+=.2")
-          .to(".intro-center", { y: -35, scale: .92, opacity: 0, filter: "blur(8px)", duration: .55, ease: "power2.in" }, "+=.3")
-          .to(".intro-orbit", { scale: 1.35, rotation: 25, opacity: 0, duration: .8, stagger: .04 }, "<")
-          .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.15, ease: "power4.inOut", onComplete: () => gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" }) });
+          .from(".intro-grid-glow", { opacity: 0, scale: .7, duration: .9 })
+          .from(".intro-topline span", { y: -22, opacity: 0, duration: .6, stagger: .12 }, "-=.35")
+          .to(".intro-orbit", { scale: 1, rotation: 0, opacity: 1, duration: 1.6, stagger: .15, ease: "expo.out" }, "-=.45")
+          .to(".intro-particle", { scale: 1, opacity: .9, duration: .6, stagger: .05, ease: "back.out(2.2)" }, "-=1.1")
+          .from(".intro-eyebrow", { y: 20, opacity: 0, letterSpacing: "8px", duration: .75 }, "-=.75")
+          .to(".intro-display span", { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.05, ease: "power4.out" }, "-=.25")
+          .to(".intro-display em", { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.1, ease: "power4.out" }, "-=.65")
+          .to(".intro-character", { yPercent: 0, opacity: 1, rotate: 0, scale: 1, duration: 1.35, ease: "back.out(1.15)" }, "-=.8")
+          .from(".intro-character-note", { x: 25, opacity: 0, duration: .6 }, "-=.55")
+          .from(".intro-rule", { scaleX: 0, transformOrigin: "left", duration: .8 }, "-=.65")
+          .from(".intro-line", { y: 30, opacity: 0, filter: "blur(10px)", duration: .8 }, "-=.4")
+          .from(".intro-index", { y: 12, opacity: 0, duration: .55 }, "-=.35")
+          .from(".intro-bottomline span", { y: 18, opacity: 0, duration: .55, stagger: .1 }, "-=.35")
+          .to(".intro-scene", { scale: 1.035, duration: 1.1, ease: "sine.inOut" }, "+=.25")
+          .to(".intro-scene", { y: -24, opacity: 0, scale: .96, filter: "blur(8px)", duration: .65, ease: "power2.in" }, "+=.2")
+          .to(".intro-orbit", { scale: 1.55, rotation: 35, opacity: 0, duration: .9, stagger: .05 }, "<")
+          .to(".intro-wash", { scale: 1.7, opacity: 0, duration: .8 }, "<")
+          .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.25, ease: "power4.inOut", onComplete: () => gsap.set(intro, { autoAlpha: 0, pointerEvents: "none" }) });
       }
       gsap.to(".top-progress", { scaleX: 1, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: true } });
       gsap.from(".hero-kicker, .hero-title-line, .hero-intro, .hero-actions", {
@@ -274,12 +282,27 @@ function App() {
     <div className="portfolio" ref={root}>
       <div className="intro-screen" aria-hidden="true">
         <div className="intro-grain" /><div className="intro-wash" />
+        <div className="intro-grid-glow" />
         <div className="intro-orbit intro-orbit-a" /><div className="intro-orbit intro-orbit-b" /><div className="intro-orbit intro-orbit-c" />
         <span className="intro-particle particle-a" /><span className="intro-particle particle-b" /><span className="intro-particle particle-c" /><span className="intro-particle particle-d" /><span className="intro-particle particle-e" /><span className="intro-particle particle-f" /><span className="intro-particle particle-g" /><span className="intro-particle particle-h" />
-        <div className="intro-topline"><span>KRUTIKA PARDULE <i>®</i></span><span>INDEPENDENT DIGITAL PORTFOLIO · 2026</span></div>
-        <div className="intro-center"><span className="intro-eyebrow">ENGINEERING MEETS IMAGINATION</span><span className="intro-mark">K<span className="intro-mark-second">P</span><span className="intro-mark-reg">®</span></span><div className="intro-rule" /><p className="intro-line">Ideas, in motion.<br /><em>Made with intention.</em></p><span className="intro-index">PORTFOLIO / 001 — 005</span></div>
-        <div className="intro-bottomline"><span>CODE · CURIOSITY · CREATION</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
-        <div className="intro-edge-note">A CREATIVE DEVELOPER IN THE MAKING</div>
+        <div className="intro-topline"><span>KRUTIKA PARDULE <i>®</i></span><span>PORTFOLIO / 2026</span></div>
+        <div className="intro-scene">
+          <div className="intro-copy">
+            <span className="intro-eyebrow">A CREATIVE MIND IN THE MAKING</span>
+            <h2 className="intro-display"><span>Curiosity</span><em>in motion.</em></h2>
+            <div className="intro-rule" />
+            <p className="intro-line">I’m Krutika —<br /><em>developer, dreamer, doer.</em></p>
+            <span className="intro-index">COMPUTER ENGINEERING · INDIA · 001</span>
+          </div>
+          <div className="intro-character-wrap">
+            <div className="intro-character-orbit" />
+            <div className="intro-character-glow" />
+            <img className="intro-character" src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="" />
+            <span className="intro-character-note">DESIGN × DEVELOPMENT</span>
+          </div>
+        </div>
+        <div className="intro-bottomline"><span>CODE · CURIOSITY · CREATION</span><span>WELCOME TO MY WORLD <b>↓</b></span></div>
+        <div className="intro-edge-note">SCROLL TO EXPLORE / 2026</div>
       </div>
       <div className="cursor-orb" aria-hidden="true" />
       <div className="top-progress" />
@@ -312,7 +335,7 @@ function App() {
               <div className="portrait-backdrop" />
               <div className="portrait-stamp">DESIGN<br />MEETS<br />LOGIC <span>✳</span></div>
               <div className="hero-portrait">
-                <img src="/avatar.svg" alt="Illustrated portrait of Krutika, a developer" />
+                <img src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="3D illustrated student developer character working on a laptop" />
               </div>
               <div className="portrait-caption"><span>FIG. 01</span><span>THE PERSON BEHIND THE PIXELS</span></div>
               <span className="hero-side-note">SCROLL TO DISCOVER ↓</span>
