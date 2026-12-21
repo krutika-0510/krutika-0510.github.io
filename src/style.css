@@ -576,3 +576,32 @@ main>section:not(.hero):before{pointer-events:none}
 @keyframes about-icon-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 @media(max-width:700px){.reference-hero{min-height:0}.reference-cartoon{max-height:430px}.content-section.reveal:not(.is-visible),.contact-section.reveal:not(.is-visible){transform:translateY(26px);clip-path:none;filter:none}.contact-panel{padding:24px 18px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.reference-cartoon,.reference-about-icon,.reference-skill-card:before,.timeline-item:after{animation:none!important;transition:none!important}}
+
+
+/* Premium editorial portfolio motion layer */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.three-orbit-scene{position:absolute;inset:0;z-index:1;pointer-events:auto;opacity:.82;mix-blend-mode:screen}
+.three-orbit-scene canvas{display:block;width:100%;height:100%;outline:none}
+.reference-cartoon{z-index:3;pointer-events:none}
+.reference-tech-bubble{z-index:4}
+.avatar-aura{z-index:0}
+.avatar-orbit{z-index:2}
+.hero-art{isolation:isolate}
+.project-list{perspective:1200px}
+.project-card{transform-origin:center center;will-change:transform,opacity}
+.project-visual{will-change:transform}
+.section-heading-row h2,.content-section>h2{text-wrap:balance}
+.hero-copy .eyebrow{letter-spacing:.22em}
+.hero-copy h1{letter-spacing:-.075em}
+.button,.nav-cta,.project-details-button,.contact-links a{will-change:transform}
+.filter-chip{will-change:transform}
+@media(max-width:700px){
+ .three-orbit-scene{inset:2% -8% 0;opacity:.56}
+ .reference-cartoon{z-index:3}
+}
+@media(prefers-reduced-motion:reduce){
+ .three-orbit-scene{opacity:.28}
+}
