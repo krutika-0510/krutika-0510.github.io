@@ -1163,3 +1163,111 @@ body{background:var(--paper);color:var(--ink);font-size:16px}
  .portrait-cross i,.jewel-halo,.jewel-gem{animation:none!important}
  .project-panel,.process-tabs button,.process-sketch,.process-product{transition:none!important}
 }
+
+
+/* 2026 portfolio refinement — compact rhythm + purposeful motion */
+:root{--section-y:clamp(54px,5.8vw,82px)}
+.about-section,.work-section,.skills-section,.journey-section,.contact-section,.process-section{padding:var(--section-y) 7vw}
+.section-index{padding-bottom:11px}
+.about-layout{margin-top:36px;gap:5vw}
+.work-heading,.skills-heading,.journey-heading{margin:34px 0 25px;gap:32px}
+.skills-list{margin-top:38px}
+.project-stack{gap:18px}
+.project-art{min-height:300px}
+.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:300px}
+.project-info{padding:21px 24px 23px}
+.project-info h3{margin:17px 0 8px}
+.project-info>p{margin:7px 0;line-height:1.62}
+.project-tags{margin:9px 0}
+.project-visit{padding-top:14px}
+.process-heading{margin:34px 0 24px}
+.process-demo{margin-top:0}
+.journey-list{margin-top:34px}
+.journey-item{padding:21px 0}
+.contact-eyebrow{margin:32px 0 14px}
+.contact-big{margin:0}
+.contact-bottom{margin-top:26px}
+.site-footer{padding-top:20px;padding-bottom:20px}
+.hero{min-height:min(790px,calc(100svh - 78px));padding-top:24px;padding-bottom:17px}
+.hero-main{margin:4px auto 12px}
+.hero-visual{min-height:440px}
+.portrait-backdrop{width:min(34vw,410px)}
+.hero-portrait{width:min(32vw,390px)}
+.hero-portrait img{max-height:470px}
+.portrait-cross{width:min(40vw,500px);height:min(40vw,500px)}
+.hero-intro{margin:22px 0 20px;line-height:1.62}
+.hero-pretitle{margin-bottom:18px}
+.hero-bottom{padding-top:10px}
+.marquee{padding:15px 0}
+@media(max-width:1000px){
+ :root{--section-y:64px}
+ .hero-visual{min-height:400px}
+ .portrait-backdrop{width:min(39vw,370px)}
+ .hero-portrait{width:min(36vw,350px)}
+ .portrait-cross{width:min(47vw,430px);height:min(47vw,430px)}
+}
+@media(max-width:760px){
+ :root{--section-y:52px}
+ .hero{min-height:auto;padding:22px 6vw 15px}
+ .hero-main{margin:18px auto 12px}
+ .hero-visual{min-height:350px}
+ .about-layout{margin-top:27px;gap:22px}
+ .work-heading,.skills-heading,.journey-heading{margin:27px 0 20px}
+ .project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:255px}
+ .project-stack{gap:15px}
+ .skills-list,.journey-list{margin-top:25px}
+ .journey-item{padding:17px 0}
+ .contact-eyebrow{margin-top:24px}
+ .contact-bottom{margin-top:20px}
+}
+@media(max-width:480px){
+ :root{--section-y:44px}
+ .hero-visual{min-height:320px}
+ .project-info{padding:18px}
+ .project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:230px}
+ .about-layout{margin-top:22px}
+ .section-index{padding-bottom:9px}
+}
+
+/* Richer motion: restrained, tactile, and triggered by interaction */
+@keyframes soft-orbit{0%,100%{transform:translate(-50%,-50%) rotate(0deg) scale(1)}50%{transform:translate(-50%,-50%) rotate(7deg) scale(1.035)}}
+@keyframes glow-breathe{0%,100%{opacity:.45;filter:blur(18px)}50%{opacity:.8;filter:blur(27px)}}
+@keyframes float-gently{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes line-sweep{0%{transform:scaleX(0);transform-origin:left}48%{transform:scaleX(1);transform-origin:left}52%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.hero:before{animation:soft-orbit 16s ease-in-out infinite}
+.portrait-backdrop{animation:float-gently 7s ease-in-out infinite}
+.portrait-cross i:nth-child(1),.portrait-cross i:nth-child(2){animation:line-sweep 9s ease-in-out infinite}
+.portrait-cross i:nth-child(2){animation-delay:1.8s}
+.intro-character-glow{animation:glow-breathe 5s ease-in-out infinite}
+.project-panel{transform:translateZ(0);transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s,border-color .35s}
+.project-panel:hover{transform:translateY(-7px) scale(1.008);border-color:rgba(64,86,217,.28);box-shadow:0 26px 58px rgba(24,36,59,.13)}
+.project-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.32) 48%,transparent 68%);transform:translateX(-120%);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.project-panel:hover .project-art:after{transform:translateX(120%)}
+.project-art-grid{transition:opacity .5s,background-size .8s}
+.project-panel:hover .project-art-grid{opacity:.8;background-size:32px 32px}
+.project-info h3{transition:letter-spacing .35s,color .35s}
+.project-panel:hover .project-info h3{letter-spacing:-1.2px;color:#4056d9}
+.project-visit svg,.contact-links a svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.project-visit:hover svg,.contact-links a:hover svg{transform:translate(5px,-4px)}
+.skill-row{transition:padding .35s ease,border-color .35s}
+.skill-row:hover{padding-left:12px;border-color:rgba(241,200,91,.6)}
+.skill-items span{transition:background .3s,color .3s,border-color .3s}
+.skill-row:hover .skill-items span{border-color:rgba(241,200,91,.45);color:#fffaf3}
+.journey-item{transition:padding .35s ease}
+.journey-item:hover{padding-left:10px}
+.journey-symbol{transition:transform .4s cubic-bezier(.2,.7,.2,1),background .4s}
+.journey-item:hover .journey-symbol{transform:rotate(-9deg) scale(1.08);background:#d3dcff}
+.section-index{position:relative}
+.section-index:after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:1px;background:#4056d9;transform-origin:left;transition:width .55s cubic-bezier(.2,.7,.2,1)}
+section:hover>.section-index:after{width:150px}
+.pill-button{position:relative;overflow:hidden;isolation:isolate}
+.pill-button:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-120%);transition:transform .7s;z-index:-1}
+.pill-button:hover:after{transform:translateX(120%)}
+.contact-links a{transition:background .3s,border-color .3s,transform .3s}
+.contact-links a:hover{transform:translateY(-4px)}
+@media(hover:none){.project-panel:hover{transform:none}.skill-row:hover{padding-left:0}.journey-item:hover{padding-left:0}}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.portrait-backdrop,.portrait-cross i,.intro-character-glow{animation:none!important}
+ .project-art:after{display:none}
+ .project-panel,.skill-row,.journey-item,.journey-symbol,.contact-links a{transition:none!important}
+}
