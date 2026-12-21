@@ -53,6 +53,7 @@ function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
+      gsap.to(".top-progress", { scaleX: 1, transformOrigin: "left center", ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: true } });
       gsap.from(".hero-kicker, .hero-title-line, .hero-intro, .hero-actions", {
         y: 42, opacity: 0, duration: 1.05, stagger: 0.12, ease: "power4.out", delay: 0.15
       });
@@ -119,7 +120,7 @@ function App() {
               </h1>
               <p className="hero-intro">Developer in progress. Curious by nature. I turn thoughtful ideas into useful digital experiences — one build at a time.</p>
               <div className="hero-actions">
-                <a className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></a>
+                <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
                 <a className="text-arrow" href="#about">A LITTLE ABOUT ME <ArrowDownRight size={16} /></a>
               </div>
             </div>
@@ -207,7 +208,7 @@ function App() {
           <div className="contact-bottom">
             <p>I'm open to connecting about software development internships, collaborative projects and opportunities to learn.</p>
             <div className="contact-links">
-              <a href="mailto:"><Mail size={17} /> EMAIL <ArrowUpRight size={15} /></a>
+              <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LINKEDIN <ArrowUpRight size={15} /></a>
               <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GITHUB <ArrowUpRight size={15} /></a>
             </div>
