@@ -1,4 +1,11 @@
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import ThreeOrbitScene from "./components/ThreeOrbitScene";
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon,
   Sun, X, Code2, Database, Smartphone, BrainCircuit, ExternalLink,
@@ -62,21 +69,61 @@ function App() {
   const visibleProjects = activeFilter === "All" ? projects : projects.filter(project => project.category === activeFilter);
 
   useEffect(() => {
-    const nodes = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      nodes.forEach(node => node.classList.add("is-visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.15,
+      anchors: true
+    });
+    const update = time => lenis.raf(time * 1000);
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+    return () => {
+      gsap.ticker.remove(update);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const context = gsap.context(() => {
+      gsap.utils.toArray("main > section.reveal").forEach((section, index) => {
+        gsap.fromTo(section,
+          { autoAlpha: 0, y: 72, filter: "blur(9px)", clipPath: "inset(5% 0 5% 0)" },
+          {
+            autoAlpha: 1, y: 0, filter: "blur(0px)", clipPath: "inset(0% 0 0% 0)",
+            duration: 1.05, ease: "power3.out",
+            scrollTrigger: { trigger: section, start: "top 84%", once: true },
+            onStart: () => section.classList.add("is-visible")
+          }
+        );
+        const heading = section.querySelector("h2");
+        if (heading) {
+          gsap.fromTo(heading, { y: 28, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.85, ease: "power3.out",
+            scrollTrigger: { trigger: section, start: "top 76%", once: true }
+          });
         }
       });
-    }, { threshold: 0.14 });
-    nodes.forEach(node => observer.observe(node));
-    return () => observer.disconnect();
+
+      gsap.fromTo(".project-card", { y: 55, opacity: 0, rotateX: 3 }, {
+        y: 0, opacity: 1, rotateX: 0, duration: 0.85, stagger: 0.16,
+        ease: "power3.out",
+        scrollTrigger: { trigger: ".project-list", start: "top 78%", once: true }
+      });
+
+      gsap.fromTo(".timeline-item", { x: -34, opacity: 0 }, {
+        x: 0, opacity: 1, duration: 0.72, stagger: 0.2, ease: "power2.out",
+        scrollTrigger: { trigger: ".timeline", start: "top 78%", once: true }
+      });
+
+      gsap.fromTo(".contact-panel > div", { y: 34, opacity: 0 }, {
+        y: 0, opacity: 1, duration: 0.8, stagger: 0.18, ease: "power3.out",
+        scrollTrigger: { trigger: ".contact-panel", start: "top 82%", once: true }
+      });
+    });
+    return () => context.revert();
   }, []);
 
   useEffect(() => {
@@ -153,9 +200,9 @@ function App() {
           {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
         </nav>
         <div className="top-actions">
-          <button className="icon-button theme-toggle" aria-label="Toggle colour theme" onClick={() => setDark(!dark)}>
+          <motion.button whileHover={{ rotate: 18, scale: 1.08 }} whileTap={{ scale: 0.9 }} className="icon-button theme-toggle" aria-label="Toggle colour theme" onClick={() => setDark(!dark)}>
             {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          </motion.button>
           <a className="nav-cta" href="#contact">Let's connect <ArrowUpRight size={15} /></a>
           <button className="icon-button menu-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -180,7 +227,7 @@ function App() {
             </div>
           </div>
           <div className="hero-art avatar-art reference-avatar">
-            <div className="avatar-aura" /><div className="avatar-orbit avatar-orbit-one" /><div className="avatar-orbit avatar-orbit-two" />
+            <div className="avatar-aura" /><ThreeOrbitScene /><div className="avatar-orbit avatar-orbit-one" /><div className="avatar-orbit avatar-orbit-two" />
             <div className="reference-tech-bubble bubble-react"><Code2 size={17} /> REACT</div>
             <div className="reference-tech-bubble bubble-python"><span>🐍</span> PYTHON</div>
             <div className="reference-tech-bubble bubble-backend"><Database size={17} /> BACKEND</div>
@@ -226,11 +273,11 @@ function App() {
           <div className="section-kicker">03 — SELECTED WORK</div>
           <div className="section-heading-row"><h2>Projects<span className="accent-text">.</span></h2><p>Learning by building real things.</p></div>
           <div className="project-filters" role="group" aria-label="Filter projects">
-            {["All", "Mobile", "Web", "Data"].map(filter => <button key={filter} className={activeFilter === filter ? "filter-chip active" : "filter-chip"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
+            {["All", "Mobile", "Web", "Data"].map(filter => <motion.button key={filter} layout whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }} transition={{ type: "spring", stiffness: 420, damping: 24 }} className={activeFilter === filter ? "filter-chip active" : "filter-chip"} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</motion.button>)}
           </div>
           <div className="project-list">
             {visibleProjects.map((project) => (
-              <article className={project.featured ? "project-card featured-project" : "project-card"} key={project.number}>
+              <motion.article layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.45, ease: "easeOut" }} whileHover={{ y: -5 }} className={project.featured ? "project-card featured-project" : "project-card"} key={project.number}>
                 <div className={"project-visual project-visual-" + project.category.toLowerCase()}>
                   <div className="preview-window">
                     <div className="preview-top"><span /><span /><span /><i>{project.name}</i></div>
@@ -248,7 +295,7 @@ function App() {
                   <button className="project-details-button" onClick={() => setSelectedProject(project)}>Explore project <ArrowUpRight size={15} /></button>
                 </div>
                 <a className="project-link" href={project.link} target="_blank" rel="noreferrer" aria-label={project.linkLabel + ": " + project.name}><ArrowUpRight size={21} /></a>
-              </article>
+              </motion.article>
             ))}
           </div>
           <a className="text-link" href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <ExternalLink size={15} /></a>
