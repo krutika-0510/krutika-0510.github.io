@@ -586,3 +586,105 @@ body{font-size:15px;line-height:1.68}
   .main-nav a:after{display:none}
   .wordmark,.project-panel,.skill-row,.skill-items span,.contact-links a{transition:none}
 }
+
+
+/* -------------------------------------------------------
+   Cohesive art direction + full-page scroll rhythm
+   Warm editorial neutrals, muted botanical tones and plum.
+-------------------------------------------------------- */
+:root{
+  --paper:#f4f0eb;
+  --paper-2:#e9e1dc;
+  --ink:#28212d;
+  --muted:#6d6570;
+  --plum:#70577f;
+  --plum-deep:#302538;
+  --lav:#d8c9df;
+  --acid:#d9e5ae;
+  --line:rgba(48,37,56,.16);
+  --rose:#dfd0cb;
+  --sage:#dce2d0;
+  --gold:#b69a73;
+}
+html{scroll-behavior:auto;scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font-size:15px;line-height:1.7}
+.site-header{background:rgba(244,240,235,.9);border-color:rgba(48,37,56,.12)}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(216,201,223,.52),transparent 38%),
+    linear-gradient(115deg,#f7f3ef 0%,#f1ebe7 55%,#eee7e9 100%);
+}
+.hero:before{border-color:rgba(112,87,127,.2);box-shadow:0 0 0 42px rgba(112,87,127,.035),0 0 0 84px rgba(112,87,127,.018)}
+.marquee{background:linear-gradient(105deg,#302538,#493750 55%,#302538);color:#f7f2ed}
+.about-section{
+  background:
+    radial-gradient(ellipse at 8% 78%,rgba(220,226,208,.55),transparent 36%),
+    #f4f0eb;
+}
+.work-section{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(203,181,215,.36),transparent 36%),
+    linear-gradient(145deg,#eae2df 0%,#e6dfe4 54%,#e9e2dc 100%);
+}
+.skills-section{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(130,103,145,.25),transparent 38%),
+    linear-gradient(135deg,#302538 0%,#3b2e44 55%,#2b2232 100%);
+}
+.journey-section{
+  background:
+    radial-gradient(ellipse at 90% 80%,rgba(220,226,208,.65),transparent 38%),
+    linear-gradient(120deg,#f3eee9,#eee8e7);
+}
+.contact-section{
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(203,181,215,.24),transparent 36%),
+    linear-gradient(125deg,#302538 0%,#3d3046 58%,#302538 100%);
+  color:#f5f0eb;
+}
+.contact-section .section-index{border-color:rgba(245,240,235,.25);color:rgba(245,240,235,.65)}
+.contact-section .section-index span:first-child{color:var(--acid)}
+.contact-eyebrow{color:#d9c9e2}
+.contact-big em{color:#d8c5df}
+.contact-big span{color:var(--acid)}
+.contact-bottom>p{color:rgba(245,240,235,.72)}
+.contact-links a{border-color:rgba(245,240,235,.4);color:#f5f0eb}
+.contact-links a:hover{background:var(--acid);color:#302538;border-color:var(--acid)}
+.site-footer{
+  background:linear-gradient(110deg,#211a28,#302538 55%,#211a28);
+  background-size:200% 100%;
+  color:#f4f0eb;
+}
+.project-panel{background:#f7f3ef;border-color:rgba(48,37,56,.12)}
+.project-info{background:linear-gradient(145deg,#faf7f3,#eee7e3)}
+.project-grocery .project-art{background:radial-gradient(circle at 50% 45%,#edf0dc,#cbd5b5 82%)}
+.project-civic .project-art,.art-civic{background:radial-gradient(circle,#e3dced,#bfb2d0)}
+.project-data .project-art{background:radial-gradient(circle at 50% 48%,#f1dfd7,#d9b6ad)}
+.project-jewellery .project-art{background:radial-gradient(ellipse at 50% 42%,#fffaff 0,#e9ddf1 44%,#c8b6d7 100%)}
+.section-index{letter-spacing:1.4px}
+.about-copy{border-left-color:rgba(112,87,127,.32)}
+.skill-row,.journey-item{border-color:rgba(48,37,56,.16)}
+.skills-section .skill-row,.skills-section .journey-item{border-color:rgba(245,240,235,.2)}
+.skills-section .skill-items span{border-color:rgba(245,240,235,.22);background:rgba(255,255,255,.06);color:rgba(245,240,235,.82)}
+.journey-symbol{background:#e6dce9;border-color:rgba(112,87,127,.22)}
+.top-progress{background:linear-gradient(90deg,#70577f,#b69a73,#d9e5ae)}
+::selection{background:#70577f;color:#fff}
+.intro-screen{background:radial-gradient(ellipse at 70% 45%,#493750 0%,#211a2a 58%,#171321 100%)}
+.intro-orbit-a{border-color:rgba(217,229,174,.2)}
+.intro-character-orbit{border-color:rgba(217,229,174,.32)}
+.intro-display em,.intro-line em{color:#d8c5df}
+.intro-rule{background:linear-gradient(90deg,#d9e5ae,rgba(217,229,174,0))}
+.intro-particle{background:#d9e5ae;box-shadow:0 0 17px rgba(217,229,174,.7)}
+/* Consistent easing and GPU-friendly motion; avoid layout-shifting animations. */
+.reveal-up,.project-panel,.skill-row,.journey-item,.contact-links a{backface-visibility:hidden}
+.project-panel{transition:box-shadow .55s cubic-bezier(.22,.7,.2,1),border-color .4s ease}
+.project-panel:hover{transform:translate3d(0,-7px,0)}
+.project-art-grid{will-change:background-position}
+.hero-visual,.portrait-backdrop,.hero-portrait,.intro-character{will-change:transform}
+@media(max-width:720px){
+  .hero{background:radial-gradient(ellipse at 70% 55%,rgba(216,201,223,.55),transparent 48%),#f5f0eb}
+  .contact-section{padding-block:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.project-art-grid,.site-footer{background-position:initial!important}
+}
