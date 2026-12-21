@@ -252,7 +252,8 @@ function App() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
-      tiltHandlers.forEach((cleanup) => cleanup());\n      magneticHandlers.forEach((cleanup) => cleanup());
+      tiltHandlers.forEach((cleanup) => cleanup());
+      magneticHandlers.forEach((cleanup) => cleanup());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
