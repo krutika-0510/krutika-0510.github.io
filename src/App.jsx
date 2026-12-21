@@ -309,6 +309,11 @@ function App() {
               <p>I’m developing my skills through real builds across frontend interfaces, backend systems, mobile apps and data projects. I enjoy learning by shipping, testing and improving—not just collecting tools.</p>
               <div className="about-facts"><div><strong>8.21</strong><span>B.E. CGPA · VIVA</span></div><div><strong>86.20%</strong><span>DIPLOMA · THAKUR POLYTECHNIC</span></div></div><a className="profile-link" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={16} /> MORE ABOUT MY JOURNEY ON LINKEDIN <ArrowUpRight size={15} /></a>
             </div>
+            <div className="about-character" aria-label="Illustrated developer character">
+              <div className="about-character-orbit" />
+              <img src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="Illustration of a developer working at a laptop" loading="lazy" />
+              <span>LEARNING BY MAKING ✳</span>
+            </div>
           </div>
         </section>
 
