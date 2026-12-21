@@ -78,6 +78,15 @@ function App() {
         y: 42, opacity: 0, duration: 1.05, stagger: 0.12, ease: "power4.out", delay: 0.15
       });
       gsap.from(".hero-portrait", { scale: 0.88, opacity: 0, rotate: 5, duration: 1.35, ease: "power3.out", delay: 0.35 });
+      gsap.from(".portrait-stamp, .portrait-caption, .hero-side-note", {
+        y: 24, opacity: 0, duration: .9, stagger: .14, delay: .7, ease: "power3.out"
+      });
+      gsap.from(".hero-bottom span", {
+        y: 18, opacity: 0, duration: .7, stagger: .12, delay: .9, ease: "power3.out"
+      });
+      gsap.fromTo(".hero-title-line", { clipPath: "inset(0 0 100% 0)" }, {
+        clipPath: "inset(0 0 0% 0)", duration: 1.05, stagger: .13, delay: .18, ease: "power4.out"
+      });
       gsap.utils.toArray(".reveal-up").forEach(el => {
         gsap.from(el, {
           y: 65, opacity: 0, duration: 0.95, ease: "power3.out",
@@ -88,6 +97,12 @@ function App() {
         gsap.from(el, {
           x: i % 2 ? 45 : -45, opacity: 0, duration: 0.8, ease: "power3.out",
           scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+      gsap.utils.toArray(".about-statement, .work-heading h2, .skills-heading h2, .journey-heading h2").forEach((el) => {
+        gsap.fromTo(el, { y: 70, rotateX: -12, transformOrigin: "50% 100%", opacity: 0 }, {
+          y: 0, rotateX: 0, opacity: 1, duration: 1.15, ease: "power4.out",
+          scrollTrigger: { trigger: el, start: "top 84%", once: true }
         });
       });
       gsap.utils.toArray(".project-panel").forEach((el, i) => {
@@ -152,6 +167,33 @@ function App() {
         y: 90, opacity: 0, duration: 1.1, ease: "power4.out",
         scrollTrigger: { trigger: ".contact-section", start: "top 72%", once: true }
       });
+      gsap.utils.toArray(".project-panel").forEach((panel) => {
+        const bits = panel.querySelectorAll(".project-topline, .project-info h3, .project-info > p, .project-tags span, .project-visit");
+        gsap.from(bits, {
+          y: 26, opacity: 0, duration: .65, stagger: .055, ease: "power3.out",
+          scrollTrigger: { trigger: panel, start: "top 78%", once: true }
+        });
+      });
+      gsap.utils.toArray(".skill-items span").forEach((el, i) => {
+        gsap.from(el, {
+          scale: .72, y: 12, opacity: 0, duration: .45, delay: (i % 5) * .045, ease: "back.out(1.7)",
+          scrollTrigger: { trigger: el.closest(".skill-row"), start: "top 82%", once: true }
+        });
+      });
+      gsap.utils.toArray(".journey-symbol").forEach((el) => {
+        gsap.fromTo(el, { scale: .4, rotate: -35 }, {
+          scale: 1, rotate: 0, duration: .8, ease: "back.out(1.8)",
+          scrollTrigger: { trigger: el, start: "top 85%", once: true }
+        });
+      });
+      gsap.from(".contact-links a", {
+        y: 35, opacity: 0, rotate: 3, duration: .7, stagger: .12, ease: "power3.out",
+        scrollTrigger: { trigger: ".contact-links", start: "top 88%", once: true }
+      });
+      gsap.to(".contact-section", {
+        backgroundColor: "#c9e75c", ease: "none",
+        scrollTrigger: { trigger: ".contact-section", start: "top bottom", end: "top top", scrub: 1 }
+      });
       gsap.to(".project-art-grid", {
         backgroundPosition: "70px 70px", ease: "none",
         scrollTrigger: { trigger: ".work-section", start: "top bottom", end: "bottom top", scrub: 1 }
@@ -210,7 +252,7 @@ function App() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
-      tiltHandlers.forEach((cleanup) => cleanup());
+      tiltHandlers.forEach((cleanup) => cleanup());\n      magneticHandlers.forEach((cleanup) => cleanup());
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();
@@ -279,7 +321,7 @@ function App() {
               <span className="small-star">✳</span>
               <p className="about-lead">I'm a Computer Engineering student who enjoys taking an idea from “what if?” to something people can actually use.</p>
               <p>I’m learning by building — exploring frontend experiences, backend systems and the space where technology meets everyday problems. I care about making software feel clear, considered and genuinely useful.</p>
-              <div className="about-facts"><div><strong>03+</strong><span>PROJECTS IN PROGRESS</span></div><div><strong>01</strong><span>CURIOUS MIND</span></div></div>
+              <div className="about-facts"><div><strong>04</strong><span>FEATURED PROJECTS</span></div><div><strong>01</strong><span>CURIOUS MIND</span></div></div>
             </div>
           </div>
         </section>
@@ -296,10 +338,10 @@ function App() {
                    project.visual === "civic" ? <div className="art-civic"><span className="art-label">COMMUNITY, CONNECTED</span><div className="civic-window"><div className="civic-top"><i /><i /><i /><span>CIVICLINK</span></div><strong>Your voice.<br /><em>Your community.</em></strong><div className="civic-lines"><i /><i /><i /></div><div className="civic-pin">↗</div></div></div> :
                    project.visual === "data" ? <div className="art-data"><span className="art-label">A HISTORY IN NUMBERS</span><div className="data-orbit data-orbit-one" /><div className="data-orbit data-orbit-two" /><div className="data-chart"><span>MEDAL<br />INSIGHTS</span><div>{[34,58,43,76,52,91,67].map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div></div></div> :
                    <div className="art-jewellery"><span className="art-label">AURELLE · A WORLD OF JEWELLERY</span><div className="jewel-halo jewel-halo-one" /><div className="jewel-halo jewel-halo-two" /><div className="jewel-glass"><span>THE ART OF</span><strong>being<br /><em>you.</em></strong><i>✳</i></div><div className="jewel-gem"><i /><b /></div><span className="jewel-caption">MADE TO BE YOURS</span></div>}
-                  <span className="art-number">{project.number} / 03</span>
+                  <span className="art-number">{project.number} / 04</span>
                 </div>
                 <div className="project-info">
-                  <div className="project-topline"><span>{project.category}</span><span>0{index+1} — 03</span></div>
+                  <div className="project-topline"><span>{project.category}</span><span>0{index+1} — 04</span></div>
                   <h3>{project.name}<span>.</span></h3>
                   <p>{project.description}</p>
                   <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
