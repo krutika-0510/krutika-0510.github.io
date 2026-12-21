@@ -243,3 +243,51 @@ button{font:inherit}
   .cursor-orb{display:none!important}
   .project-art{transform:none!important}
 }
+
+
+/* Cinematic portfolio opening */
+.intro-screen{
+  position:fixed;inset:0;z-index:120;background:#292332;color:#f1efe9;
+  display:flex;flex-direction:column;justify-content:space-between;padding:34px 5.4vw;
+  clip-path:inset(0 0 0 0);pointer-events:auto;overflow:hidden;
+}
+.intro-screen:before,.intro-screen:after{
+  content:"";position:absolute;border:1px solid rgba(215,243,106,.18);border-radius:50%;
+  width:min(58vw,720px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.intro-screen:after{width:min(43vw,530px);border-color:rgba(241,239,233,.12)}
+.intro-topline,.intro-bottomline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;font:9px var(--mono);letter-spacing:1.5px;color:rgba(241,239,233,.62)}
+.intro-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto}
+.intro-mark{font:600 clamp(86px,18vw,220px)/.8 var(--display);letter-spacing:-.12em;color:var(--acid)}
+.intro-mark>span{font:500 14px var(--mono);letter-spacing:0;vertical-align:top;margin-left:12px;color:#b6a0c9}
+.intro-rule{width:min(230px,42vw);height:1px;background:linear-gradient(90deg,transparent,var(--acid),transparent);margin:36px 0 25px}
+.intro-line{font:500 clamp(20px,3vw,34px)/1.35 var(--display);letter-spacing:-.8px;margin:0;color:#f1efe9}
+.intro-line em{font-style:normal;color:#b6a0c9}
+@media(max-width:650px){
+ .intro-screen{padding:24px 22px}
+ .intro-topline,.intro-bottomline{font-size:7px;letter-spacing:1px}
+ .intro-mark{font-size:36vw}
+ .intro-rule{margin:27px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){.intro-screen{display:none!important}}
+/* AURELLE project artwork */
+.project-jewellery .project-art{background:radial-gradient(ellipse at 50% 42%,#fffaff 0,#e9ddf8 42%,#c9b5e6 100%)}
+.art-jewellery{position:relative;isolation:isolate;width:100%;height:100%;min-height:420px;display:grid;place-items:center;overflow:hidden;color:#453357}
+.art-jewellery:before{content:"";position:absolute;inset:8%;border:1px solid rgba(69,51,87,.18);border-radius:50%;transform:scaleX(.78) rotate(-24deg)}
+.jewel-halo{position:absolute;width:280px;height:280px;border:1px solid rgba(185,154,105,.65);border-radius:50%;animation:jewel-drift 12s ease-in-out infinite}
+.jewel-halo-one{transform:rotateX(68deg) rotate(-25deg)}
+.jewel-halo-two{width:350px;height:350px;border-color:rgba(255,255,255,.72);transform:rotateX(68deg) rotate(35deg);animation-direction:reverse;animation-duration:17s}
+.jewel-glass{position:relative;z-index:2;width:205px;height:245px;border:1px solid rgba(255,255,255,.88);border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.12));box-shadow:inset 0 0 35px rgba(255,255,255,.8),0 24px 55px rgba(93,67,128,.18);backdrop-filter:blur(9px);display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(-7deg)}
+.jewel-glass>span,.jewel-caption{font:8px var(--mono);letter-spacing:1.6px}
+.jewel-glass strong{font:500 38px/.9 Georgia,serif;text-align:center;letter-spacing:-1px;margin:15px 0}
+.jewel-glass strong em{font-style:italic;color:#9679b8}
+.jewel-glass>i{font-style:normal;color:#b99a69;font-size:22px}
+.jewel-gem{position:absolute;z-index:3;right:22%;top:24%;width:48px;height:48px;filter:drop-shadow(0 10px 13px rgba(91,67,130,.25));animation:gem-float 4s ease-in-out infinite}
+.jewel-gem:before{content:"";position:absolute;left:50%;top:-34px;width:1px;height:37px;background:#b99a69}
+.jewel-gem i{position:absolute;inset:5px 10px;background:linear-gradient(135deg,#fff,#b7a0d8 55%,#72518e);clip-path:polygon(50% 0,100% 35%,78% 100%,22% 100%,0 35%);border:1px solid white}
+.jewel-gem b{position:absolute;inset:0;border:1px solid rgba(185,154,105,.85);transform:rotate(45deg) scale(.75)}
+.jewel-caption{position:absolute;bottom:25px;right:28px;color:rgba(69,51,87,.65)}
+@keyframes jewel-drift{0%,100%{rotate:0deg;scale:1}50%{rotate:18deg;scale:1.08}}
+@keyframes gem-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@media(max-width:900px){.art-jewellery{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.jewel-halo,.jewel-gem{animation:none!important}}
