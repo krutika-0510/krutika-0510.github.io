@@ -215,3 +215,31 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){
  .hero-portrait,.portrait-backdrop,.portrait-stamp,.grocery-orbit,.grocery-orbit i{animation:none!important}
 }
+
+
+/* Interactive depth and cursor */
+.cursor-orb{
+  position:fixed;z-index:100;left:0;top:0;width:13px;height:13px;border:1px solid var(--ink);
+  border-radius:50%;background:var(--acid);pointer-events:none;opacity:0;mix-blend-mode:difference;
+  transform:translate(-50%,-50%);transition:width .28s,height .28s,opacity .2s,background .28s;
+}
+@media(pointer:fine){
+  body:hover .cursor-orb{opacity:1}
+  body,a,button{cursor:none}
+  .cursor-orb.is-active{width:42px;height:42px;background:var(--plum);border-color:var(--plum)}
+  .cursor-orb.is-pressed{width:8px;height:8px}
+}
+.project-panel{perspective:1100px;transform-style:preserve-3d}
+.project-art{transform-style:preserve-3d;will-change:transform}
+.project-art-grid{background-position:0 0;transition:background-position .3s}
+.project-panel:hover .project-art-grid{background-position:18px 18px}
+.project-info{transform:translateZ(12px)}
+.hero-visual,.project-art,.portrait-backdrop{backface-visibility:hidden}
+@media(max-width:900px){
+  .cursor-orb{display:none}
+  .project-art{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cursor-orb{display:none!important}
+  .project-art{transform:none!important}
+}
