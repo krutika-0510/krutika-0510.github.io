@@ -80,6 +80,54 @@ function App() {
         xPercent: -28, ease: "none",
         scrollTrigger: { trigger: ".marquee", start: "top bottom", end: "bottom top", scrub: 1 }
       });
+      gsap.to(".hero-visual", {
+        yPercent: 13, rotate: 2, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      gsap.to(".portrait-backdrop", {
+        scale: 1.16, rotate: 22, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      gsap.fromTo(".hero-portrait img", { y: 0 }, {
+        y: -18, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      gsap.utils.toArray(".section-index").forEach((el) => {
+        gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, {
+          clipPath: "inset(0 0 0% 0)", duration: 1, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true }
+        });
+      });
+      gsap.utils.toArray(".project-art").forEach((el) => {
+        gsap.fromTo(el, { clipPath: "inset(12% 12% 12% 12%)" }, {
+          clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power3.inOut",
+          scrollTrigger: { trigger: el, start: "top 82%", once: true }
+        });
+      });
+      gsap.utils.toArray(".journey-item").forEach((el, i) => {
+        gsap.fromTo(el, { clipPath: "inset(0 0 0 100%)", x: 24 }, {
+          clipPath: "inset(0 0 0 0)", x: 0, duration: .85, delay: i * .06,
+          ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+      if (window.matchMedia("(min-width: 901px)").matches) {
+        const track = document.querySelector(".project-stack");
+        const panels = gsap.utils.toArray(".project-panel");
+        if (track && panels.length > 1) {
+          const distance = () => Math.max(0, track.scrollWidth - window.innerWidth * .82);
+          gsap.to(track, {
+            x: () => -distance(), ease: "none",
+            scrollTrigger: {
+              trigger: ".project-track", start: "top 18%", end: () => "+=" + distance(),
+              pin: true, scrub: 1, invalidateOnRefresh: true
+            }
+          });
+          gsap.fromTo(".project-panel", { scale: .94 }, {
+            scale: 1, stagger: .08, ease: "none",
+            scrollTrigger: { trigger: ".project-track", start: "top 18%", end: () => "+=" + distance(), scrub: 1 }
+          });
+        }
+      }
       gsap.from(".contact-big", {
         y: 90, opacity: 0, duration: 1.1, ease: "power4.out",
         scrollTrigger: { trigger: ".contact-section", start: "top 72%", once: true }
@@ -157,7 +205,7 @@ function App() {
         <section className="work-section" id="work">
           <div className="section-index reveal-up"><span>02 / SELECTED WORK</span><span>A FEW THINGS I'VE MADE</span></div>
           <div className="work-heading reveal-up"><h2>Made to <em>matter.</em></h2><p>Each project is a chance to learn something new, solve a real problem and get a little better at the craft.</p></div>
-          <div className="project-stack">
+          <div className="project-track"><div className="project-stack">
             {projects.map((project, index) => (
               <article className={"project-panel project-" + project.visual} key={project.number} onMouseEnter={() => setActiveProject(index)}>
                 <div className="project-art">
@@ -177,7 +225,7 @@ function App() {
                 </div>
               </article>
             ))}
-          </div>
+          </div></div>
           <div className="work-foot"><span>MORE EXPERIMENTS, MORE LEARNING.</span><a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer">ALL REPOSITORIES <ExternalLink size={14} /></a></div>
         </section>
 
