@@ -264,7 +264,7 @@ function App() {
 
       <main id="main-content">
         <section className="hero" id="home">
-          <div className="hero-meta hero-kicker"><span className="availability"><i /> OPEN TO OPPORTUNITIES</span><span>COMPUTER ENGINEERING · INDIA</span></div>
+          <div className="hero-meta hero-kicker"><span className="availability"><i /> OPEN TO INTERNSHIPS & OPPORTUNITIES</span><span>COMPUTER ENGINEERING · INDIA</span></div>
           <div className="hero-main">
             <div className="hero-copy">
               <p className="hero-pretitle hero-title-line">HELLO, I'M KRUTIKA.</p>
@@ -397,12 +397,10 @@ function App() {
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
           <h2 className="contact-big">Let's make<br /><em>something</em><br />meaningful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>I’m interested in internships, entry-level software opportunities, collaborative projects and thoughtful conversations about building useful technology.</p>
+            <p>I’m open to software development internships, entry-level opportunities and collaborations where I can contribute, learn and build useful technology.</p>
             <div className="contact-links">
-              <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
-              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> MESSAGE ON LINKEDIN <ArrowUpRight size={15} /></a>
-              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> VIEW LINKEDIN PROFILE <ArrowUpRight size={15} /></a>
-              <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GITHUB <ArrowUpRight size={15} /></a>
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> CONNECT ON LINKEDIN <ArrowUpRight size={15} /></a>
+              <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Github size={17} /> EXPLORE GITHUB <ArrowUpRight size={15} /></a>
             </div>
           </div>
         </section>
