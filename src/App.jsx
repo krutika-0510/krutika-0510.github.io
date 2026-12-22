@@ -241,10 +241,10 @@ function App() {
         <div className="intro-topline"><span>KRUTIKA PARDULE <i>®</i></span><span>PORTFOLIO / 2026</span></div>
         <div className="intro-scene">
           <div className="intro-copy">
-            <span className="intro-eyebrow">A CREATIVE MIND IN THE MAKING</span>
-            <h2 className="intro-display"><span>Curiosity</span><em>in motion.</em></h2>
+            <span className="intro-eyebrow">CURIOUS ENGINEER. PRACTICAL BUILDER.</span>
+            <h2 className="intro-display"><span>Code &</span><em>curiosity.</em></h2>
             <div className="intro-rule" />
-            <p className="intro-line">I’m Krutika —<br /><em>developer in the making.</em></p>
+            <p className="intro-line">I’m Krutika —<br /><em>an engineer in progress.</em></p>
             <span className="intro-index">COMPUTER ENGINEERING · INDIA · 001</span>
           </div>
           <div className="intro-character-wrap">
@@ -254,7 +254,7 @@ function App() {
             <span className="intro-character-note">DESIGN · DEVELOPMENT · DETAIL</span>
           </div>
         </div>
-        <div className="intro-bottomline"><span>CODE · CURIOSITY · CREATION</span><span>WELCOME TO MY WORLD <b>↓</b></span></div>
+        <div className="intro-bottomline"><span>THINK · BUILD · DEBUG · IMPROVE</span><span>WELCOME TO MY WORLD <b>↓</b></span></div>
         <div className="intro-edge-note">SCROLL TO EXPLORE / 2026</div>
       </div>
       <div className="cursor-orb" aria-hidden="true" />
@@ -273,12 +273,12 @@ function App() {
           <div className="hero-meta hero-kicker"><span className="availability"><i /> OPEN TO INTERNSHIPS & OPPORTUNITIES</span><span>COMPUTER ENGINEERING · INDIA</span></div>
           <div className="hero-main">
             <div className="hero-copy">
-              <p className="hero-pretitle hero-title-line">HELLO, I'M KRUTIKA.</p>
+              <p className="hero-pretitle hero-title-line">HI, I'M KRUTIKA — LET'S BUILD.</p>
               <h1 className="hero-title">
-                <span className="hero-title-line">I turn</span>
-                <span className="hero-title-line title-outline">ideas real<span className="title-period">.</span></span>
+                <span className="hero-title-line">I build</span>
+                <span className="hero-title-line title-outline">useful things<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">I’m a Computer Engineering student and aspiring full-stack developer. I build web and mobile projects, explore backend systems, and turn what I learn into useful digital experiences.</p>
+              <p className="hero-intro">I’m a Computer Engineering student focused on full-stack development. I work across frontend, backend and mobile, turning ideas into working applications—then testing, debugging and improving them.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
                 <a className="text-arrow" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a>
@@ -294,7 +294,7 @@ function App() {
               <span className="hero-side-note">SCROLL TO DISCOVER ↓</span>
             </div>
           </div>
-          <div className="hero-bottom"><span>BASED IN INDIA</span><span>DESIGNING WITH INTENTION ↘</span><span>2026 — {new Date().getFullYear()}</span></div>
+          <div className="hero-bottom"><span>BASED IN INDIA</span><span>THINKING IN SYSTEMS · BUILDING FOR PEOPLE ↘</span><span>2026 — {new Date().getFullYear()}</span></div>
         </section>
 
         <section className="marquee" aria-label="What I love building">
@@ -304,11 +304,11 @@ function App() {
         <section className="about-section" id="about">
           <div className="section-index reveal-up"><span>01 / ABOUT</span><span>CURIOUS BY NATURE. CAREFUL BY PRACTICE.</span></div>
           <div className="about-layout">
-            <h2 className="about-statement reveal-up">Curiosity is where<br />every good <em>build</em><br />begins<span>.</span></h2>
+            <h2 className="about-statement reveal-up">Good software starts<br />with a problem worth<br /><em>solving.</em></h2>
             <div className="about-copy reveal-up">
               <span className="small-star">✳</span>
-              <p className="about-lead">I’m a Computer Engineering student who enjoys turning everyday problems and ambitious ideas into digital experiences people can actually use.</p>
-              <p>I’m developing my skills through real builds across frontend interfaces, backend systems, mobile apps and data projects. I enjoy learning by shipping, testing and improving—not just collecting tools.</p>
+              <p className="about-lead">I’m a Computer Engineering student who enjoys understanding how things work and building software that makes everyday tasks easier.</p>
+              <p>My projects help me practise the full development cycle: understanding requirements, designing interfaces, writing application logic, working with databases, testing features and fixing bugs. I’m still learning, but I focus on building things that work—not just following tutorials.</p>
               <div className="about-facts"><div><strong>8.21</strong><span>B.E. CGPA · VIVA</span></div><div><strong>86.20%</strong><span>DIPLOMA · THAKUR POLYTECHNIC</span></div></div><a className="profile-link" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={16} /> MORE ABOUT MY JOURNEY ON LINKEDIN <ArrowUpRight size={15} /></a>
             </div>
             <div className="about-character" aria-label="Illustrated developer character">
@@ -321,7 +321,7 @@ function App() {
 
         <section className="work-section" id="work">
           <div className="section-index reveal-up"><span>02 / SELECTED WORK</span><span>A FEW THINGS I'VE MADE</span></div>
-          <div className="work-heading reveal-up"><h2>Made to <em>matter.</em></h2><p>Each project is a chance to learn something new, solve a real problem and get a little better at the craft.</p></div>
+          <div className="work-heading reveal-up"><h2>Projects I've<br /><em>built.</em></h2><p>A practical look at what I’ve been learning: application development, backend logic, data analysis and interactive interfaces.</p></div>
           <div className="project-track"><div className="project-stack">
             {projects.map((project, index) => (
               <article className={"project-panel project-" + project.visual} key={project.number}>
@@ -349,7 +349,7 @@ function App() {
 
         <section className="process-section" id="process">
           <div className="section-index reveal-up"><span>03 / HOW I BUILD</span><span>IDEA TO EXPERIENCE</span></div>
-          <div className="process-heading reveal-up"><h2>From rough<br />to <em>remarkable.</em></h2><p>Good work is not magic. It is a thoughtful process: understand the problem, shape the experience, then refine the details until everything feels right.</p></div>
+          <div className="process-heading reveal-up"><h2>How I approach<br /><em>engineering.</em></h2><p>I start by understanding the requirement, break it into smaller parts, build the core functionality, test the result and improve it based on what I learn.</p></div>
           <div className="process-demo reveal-up">
             <div className="process-tabs" role="tablist" aria-label="Development process">
               <button className={activeProcess === "shape" ? "is-active" : ""} onClick={() => setActiveProcess("shape")} role="tab" aria-selected={activeProcess === "shape"}><span>01</span> THE RAW IDEA</button>
@@ -371,7 +371,7 @@ function App() {
 
         <section className="skills-section" id="skills">
           <div className="section-index reveal-up"><span>04 / THE TOOLKIT</span><span>ALWAYS LEARNING SOMETHING NEW</span></div>
-          <div className="skills-heading reveal-up"><h2>Tools of the<br /><em>trade.</em></h2><p>I don't believe in knowing everything. I believe in staying curious, learning the right tools and using them with purpose.</p></div>
+          <div className="skills-heading reveal-up"><h2>My engineering<br /><em>toolkit.</em></h2><p>These are the languages, frameworks and tools I’m practising through coursework and projects. I’m strengthening the fundamentals while learning how the pieces work together.</p></div>
           <div className="skills-list">
             {skillGroups.map(({number,title,icon:Icon,items}) => <div className="skill-row" key={number}>
               <span className="skill-no">{number}</span><Icon className="skill-icon" size={25} /><h3>{title}</h3><div className="skill-items">{items.map(item=><span key={item}>{item}</span>)}</div><ArrowUpRight className="skill-arrow" size={19} />
@@ -381,7 +381,7 @@ function App() {
 
         <section className="journey-section" id="journey">
           <div className="section-index reveal-up"><span>05 / THE JOURNEY</span><span>SMALL STEPS. REAL PROGRESS.</span></div>
-          <div className="journey-heading reveal-up"><h2>Learning by<br /><em>doing.</em></h2><p>A few milestones that reflect how I learn, practise and keep improving.</p></div>
+          <div className="journey-heading reveal-up"><h2>Learning. Building.<br /><em>Getting better.</em></h2><p>My path so far—from engineering fundamentals to hands-on projects and practical development experience.</p></div>
           <div className="journey-route">
             <aside className="journey-route-rail" aria-hidden="true">
               <span className="route-rail-label">THE ROUTE SO FAR</span>
@@ -401,9 +401,9 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="contact-top section-index"><span>06 / SAY HELLO</span><span>GOOD THINGS START WITH A CONVERSATION.</span></div>
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
-          <h2 className="contact-big">Let's make<br /><em>something</em><br />meaningful<span>.</span></h2>
+          <h2 className="contact-big">Let's build<br /><em>something</em><br />useful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>I’m open to software development internships, entry-level opportunities and collaborations where I can contribute, learn and build useful technology.</p>
+            <p>I’m looking for software development internships and entry-level opportunities where I can contribute to a team, learn from experienced engineers and work on real products.</p>
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> CONNECT ON LINKEDIN <ArrowUpRight size={15} /></a>
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Github size={17} /> EXPLORE GITHUB <ArrowUpRight size={15} /></a>
