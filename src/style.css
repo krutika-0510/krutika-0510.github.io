@@ -294,6 +294,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offse
   .intro-character-wrap{min-height:380px}.intro-character{height:380px}
   .intro-display{font-size:clamp(54px,7vw,94px)}.intro-rule{margin:19px 0 13px}.intro-index{margin-top:15px}
 }
+
+/* Interaction polish */
+.project-panel{transform:translateY(0);transform-style:preserve-3d}
+.project-art{transform-style:preserve-3d;transition:filter .45s ease}
+.project-panel:hover .project-art{filter:saturate(1.06)}
+.project-info h3{transition:color .25s ease}
+.project-panel:hover .project-info h3{color:var(--plum)}
+.project-tags span{transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.project-panel:hover .project-tags span{border-color:rgba(114,87,131,.3)}
+.project-tags span:hover{background:#e8dfea;transform:translateY(-2px)}
+.project-visit{transition:color .25s ease,letter-spacing .25s ease}
+.project-visit:hover{letter-spacing:1.2px}
+.skill-row{cursor:default}
+.skill-items span{transition:background .25s ease,border-color .25s ease,color .25s ease}
+.skill-row:hover .skill-items span{border-color:rgba(213,233,155,.55);color:#fff}
+.process-tabs button{position:relative;overflow:hidden}
+.process-tabs button:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.process-tabs button[aria-selected="true"]:after{transform:scaleX(1)}
+.contact-links a:focus-visible,.process-tabs button:focus-visible{outline-color:var(--plum);outline-offset:4px}
+.site-footer a{transition:color .25s ease}
+@media(max-width:760px){
+  .availability{font-size:8px;letter-spacing:.3px;padding:7px 9px}
+  .hero-meta{align-items:flex-start}
+  .project-panel:hover{transform:none}
+  .project-tags span{padding:7px 9px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .intro-screen{display:none!important}.cursor-orb{display:none!important}
