@@ -228,6 +228,33 @@ section[id]{scroll-margin-top:92px}
 .reveal-up{will-change:transform,opacity}
 a:focus-visible,button:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.skill-row:hover{padding-left:10px;padding-right:10px}}
+/* Professional finish: confident hierarchy, cleaner interactions, and responsive balance */
+.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero-meta>span:last-child{font:10px var(--mono);letter-spacing:1.1px;color:var(--muted)}
+.hero-pretitle{font-size:12px;letter-spacing:1.35px}
+.hero-intro{color:#526176}
+.hero-actions{gap:20px}
+.pill-button{border-radius:7px;box-shadow:0 8px 22px rgba(16,29,50,.12)}
+.text-arrow{font-size:11px}
+.section-index{font-size:10px;letter-spacing:1.15px}
+.project-panel{border-radius:12px;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.project-panel:hover{transform:translateY(-5px)}
+.project-info{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.project-visit{margin-top:auto}
+.project-tags span{font:10px var(--mono);letter-spacing:.15px}
+.skill-items span{font:10px var(--mono);letter-spacing:.2px}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+  .hero-meta>span:last-child{display:none}
+  .hero-title .title-outline{white-space:normal}
+  .hero-actions{gap:14px}
+  .pill-button{padding:14px 17px}
+  .project-info{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-panel,.pill-button,.text-arrow{transition:none!important}
+}
+
 @media(max-width:1100px){
   .hero{padding-inline:5vw}.hero-title{font-size:clamp(68px,9.2vw,116px)}.hero-visual{min-height:410px}
   .hero-portrait{width:40vw}.portrait-backdrop{width:43vw}
@@ -418,19 +445,19 @@ body{font-size:16px;line-height:1.62}
   padding-bottom:20px;
 }
 .hero-main{
-  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
   margin:0 auto;
   gap:clamp(22px,2.5vw,36px);
 }
 .hero-copy{min-width:0;max-width:100%}
 .hero-title{
   max-width:100%;
-  font-size:clamp(64px,7.3vw,104px);
+  font-size:clamp(58px,6.1vw,88px);
   line-height:.98;
-  letter-spacing:-.075em;
+  letter-spacing:-.07em;
 }
 .hero-title-line{max-width:100%}
-.title-outline{font-size:.96em;letter-spacing:-.07em}
+.title-outline{font-size:.98em;letter-spacing:-.065em}
 .hero-pretitle{margin-bottom:16px}
 .hero-intro{font-size:17px;line-height:1.58;margin:17px 0 19px;max-width:540px}
 .hero-visual{min-width:0;min-height:430px}
@@ -495,8 +522,8 @@ body{font-size:16px;line-height:1.62}
 @media(max-width:1100px){
   :root{--section-pad:64px}
   .hero{min-height:0;gap:24px}
-  .hero-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px}
-  .hero-title{font-size:clamp(62px,7.8vw,92px)}
+  .hero-main{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:18px}
+  .hero-title{font-size:clamp(58px,6.4vw,78px)}
   .hero-intro{font-size:16px}
   .hero-visual{min-height:370px}
   .about-layout{margin-top:22px}
@@ -508,7 +535,7 @@ body{font-size:16px;line-height:1.62}
   body{font-size:15px;line-height:1.6}
   .hero{min-height:0;padding:22px 20px 16px;gap:18px}
   .hero-main{gap:0;margin:5px auto 0}
-  .hero-title{font-size:clamp(62px,13vw,94px);line-height:.96}
+  .hero-title{font-size:clamp(54px,10.8vw,76px);line-height:.98}
   .hero-intro{font-size:15px;line-height:1.58;margin:14px 0 16px}
   .hero-visual{min-height:315px;margin-top:5px}
   .hero-portrait{width:min(75vw,330px);max-height:340px}
@@ -563,7 +590,7 @@ body{font-size:16px;line-height:1.62}
 @media(max-width:480px){
   :root{--section-pad:42px}
   .hero{gap:15px}
-  .hero-title{font-size:clamp(56px,12.5vw,76px)}
+  .hero-title{font-size:clamp(50px,10.5vw,66px)}
   .hero-intro{font-size:14px}
   .about-section,.work-section,.skills-section,.journey-section,.contact-section,.process-section{padding:42px 18px}
   .project-art,.art-grocery,.art-civic,.art-data,.art-jewellery{min-height:205px}
