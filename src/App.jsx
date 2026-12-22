@@ -94,7 +94,7 @@ function App() {
         y: 42, opacity: 0, duration: 1.05, stagger: 0.12, ease: "power4.out", delay: 0.15
       });
       gsap.from(".hero-portrait", { scale: 0.88, opacity: 0, rotate: 5, duration: 1.35, ease: "power3.out", delay: 0.35 });
-      gsap.from(".portrait-stamp, .portrait-caption, .hero-side-note", {
+      gsap.from(".portrait-stamp, .portrait-caption, .hero-side-note, .hero-float-label", {
         y: 24, opacity: 0, duration: .9, stagger: .14, delay: .7, ease: "power3.out"
       });
       gsap.from(".hero-bottom span", {
@@ -122,6 +122,12 @@ function App() {
         yPercent: 7, ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1.5 }
       });
+      gsap.from(".hero-orbit", {
+        scale: .72, opacity: 0, rotate: -24, duration: 1.5, stagger: .18,
+        delay: .45, ease: "power3.out"
+      });
+      gsap.to(".hero-orbit-one", { rotate: 360, duration: 42, repeat: -1, ease: "none" });
+      gsap.to(".hero-orbit-two", { rotate: -360, duration: 58, repeat: -1, ease: "none" });
       gsap.utils.toArray(".project-panel").forEach((panel, i) => {
         gsap.from(panel, {
           y: 34, opacity: 0, duration: .78, delay: (i % 2) * .08,
@@ -279,7 +285,7 @@ function App() {
               </div>
             </div>
             <div className="hero-visual">
-              <div className="portrait-cross" aria-hidden="true"><i /><i /><i /><i /></div><div className="portrait-backdrop" />
+              <div className="portrait-cross" aria-hidden="true"><i /><i /><i /><i /></div><div className="portrait-backdrop" /><div className="hero-orbit hero-orbit-one" aria-hidden="true" /><div className="hero-orbit hero-orbit-two" aria-hidden="true" /><span className="hero-float-label hero-float-top">BUILDING WITH PURPOSE <i>✳</i></span><span className="hero-float-label hero-float-bottom">LEARNING · CREATING · ITERATING</span>
               <div className="portrait-stamp">DESIGN<br />MEETS<br />LOGIC <span>✳</span></div>
               <div className="hero-portrait">
                 <img src="https://codess.cafe/assets/ll-DcqYlMLv.png" alt="3D illustrated student developer character working on a laptop" />
