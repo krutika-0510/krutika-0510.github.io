@@ -418,13 +418,22 @@ body{font-size:16px;line-height:1.62}
   padding-bottom:20px;
 }
 .hero-main{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   margin:0 auto;
-  gap:clamp(24px,3vw,44px);
+  gap:clamp(22px,2.5vw,36px);
 }
-.hero-title{line-height:.94}
+.hero-copy{min-width:0;max-width:100%}
+.hero-title{
+  max-width:100%;
+  font-size:clamp(64px,7.3vw,104px);
+  line-height:.98;
+  letter-spacing:-.075em;
+}
+.hero-title-line{max-width:100%}
+.title-outline{font-size:.96em;letter-spacing:-.07em}
 .hero-pretitle{margin-bottom:16px}
-.hero-intro{font-size:18px;line-height:1.58;margin:18px 0 20px;max-width:570px}
-.hero-visual{min-height:430px}
+.hero-intro{font-size:17px;line-height:1.58;margin:17px 0 19px;max-width:540px}
+.hero-visual{min-width:0;min-height:430px}
 .hero-portrait img{height:min(500px,47vw)}
 .hero-bottom{padding-top:12px}
 .marquee{padding:15px 0}
@@ -486,8 +495,8 @@ body{font-size:16px;line-height:1.62}
 @media(max-width:1100px){
   :root{--section-pad:64px}
   .hero{min-height:0;gap:24px}
-  .hero-main{gap:20px}
-  .hero-title{font-size:clamp(66px,8.5vw,108px)}
+  .hero-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px}
+  .hero-title{font-size:clamp(62px,7.8vw,92px)}
   .hero-intro{font-size:16px}
   .hero-visual{min-height:370px}
   .about-layout{margin-top:22px}
