@@ -50,7 +50,6 @@ const skillGroups = [
 function App() {
   const root = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeProject, setActiveProject] = useState(0);
   const [activeProcess, setActiveProcess] = useState("shape");
 
   useEffect(() => {
@@ -114,10 +113,6 @@ function App() {
       });
       gsap.from(".hero-visual", {
         y: 18, opacity: 0, duration: 1.05, delay: .25, ease: "power3.out"
-      });
-      gsap.to(".top-progress", {
-        scaleX: 1, transformOrigin: "left center", ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: .6 }
       });
       gsap.to(".marquee-track", {
         xPercent: -18, ease: "none",
@@ -227,7 +222,7 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const nav = [{ label: "About", href: "#about" }, { label: "Work", href: "#work" }, { label: "Process", href: "#process" }, { label: "Skills", href: "#skills" }];
+  const nav = [{ label: "About", href: "#about" }, { label: "Work", href: "#work" }, { label: "Process", href: "#process" }, { label: "Skills", href: "#skills" }, { label: "Journey", href: "#journey" }];
 
   return (
     <div className="portfolio" ref={root}>
@@ -276,10 +271,10 @@ function App() {
                 <span className="hero-title-line">I turn</span>
                 <span className="hero-title-line title-outline">ideas real<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">Computer Engineering student building thoughtful web and mobile products—from the first problem sketch to working interfaces, backend logic and polished interactions.</p>
+              <p className="hero-intro">I’m a Computer Engineering student and aspiring full-stack developer. I build web and mobile projects, explore backend systems, and turn what I learn into useful digital experiences.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
-                <a className="text-arrow" href="#about">GET TO KNOW ME <ArrowDownRight size={16} /></a>
+                <a className="text-arrow" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a>
               </div>
             </div>
             <div className="hero-visual">
@@ -322,14 +317,14 @@ function App() {
           <div className="work-heading reveal-up"><h2>Made to <em>matter.</em></h2><p>Each project is a chance to learn something new, solve a real problem and get a little better at the craft.</p></div>
           <div className="project-track"><div className="project-stack">
             {projects.map((project, index) => (
-              <article className={"project-panel project-" + project.visual} key={project.number} onMouseEnter={() => setActiveProject(index)}>
+              <article className={"project-panel project-" + project.visual} key={project.number}>
                 <div className="project-art">
                   <div className="project-art-grid" />
                   {project.visual === "grocery" ? <div className="art-grocery"><span className="art-label">EVERYDAY, SIMPLIFIED</span><div className="grocery-orbit"><i /><i /><i /><b>GW</b></div><div className="grocery-card"><small>YOUR HOUSEHOLD</small><strong>Good things<br />start here.</strong><span>PLAN · SHOP · ENJOY</span></div></div> :
                    project.visual === "civic" ? <div className="art-civic"><span className="art-label">COMMUNITY, CONNECTED</span><div className="civic-window"><div className="civic-top"><i /><i /><i /><span>CIVICLINK</span></div><strong>Your voice.<br /><em>Your community.</em></strong><div className="civic-lines"><i /><i /><i /></div><div className="civic-pin">↗</div></div></div> :
                    project.visual === "data" ? <div className="art-data"><span className="art-label">A HISTORY IN NUMBERS</span><div className="data-orbit data-orbit-one" /><div className="data-orbit data-orbit-two" /><div className="data-chart"><span>MEDAL<br />INSIGHTS</span><div>{[34,58,43,76,52,91,67].map((v,i)=><i key={i} style={{height:v+"%"}} />)}</div></div></div> :
                    <div className="art-jewellery"><span className="art-label">AURELLE · A WORLD OF JEWELLERY</span><div className="jewel-halo jewel-halo-one" /><div className="jewel-halo jewel-halo-two" /><div className="jewel-glass"><span>THE ART OF</span><strong>being<br /><em>you.</em></strong><i>✳</i></div><div className="jewel-gem"><i /><b /></div><span className="jewel-caption">MADE TO BE YOURS</span></div>}
-                  <span className="art-number">{project.number} / 04</span><span className="project-visual-note">ILLUSTRATIVE PROJECT PREVIEW</span>
+                  <span className="art-number">{project.number} / 04</span><span className="project-visual-note">PROJECT CONCEPT VISUAL</span>
                 </div>
                 <div className="project-info">
                   <div className="project-topline"><span>{project.category}</span><span>0{index+1} — 04</span></div>
@@ -401,9 +396,10 @@ function App() {
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
           <h2 className="contact-big">Let's make<br /><em>something</em><br />meaningful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>Have a website or application idea? Let’s talk about the problem, the people it should help and what a useful first version could look like.</p>
+            <p>I’m interested in internships, entry-level software opportunities, collaborative projects and thoughtful conversations about building useful technology.</p>
             <div className="contact-links">
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Mail size={17} /> CONTACT ME <ArrowUpRight size={15} /></a>
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LINKEDIN <ArrowUpRight size={15} /></a>
               <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GITHUB <ArrowUpRight size={15} /></a>
             </div>
