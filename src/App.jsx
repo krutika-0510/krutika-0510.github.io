@@ -278,10 +278,10 @@ function App() {
                 <span className="hero-title-line">I build</span>
                 <span className="hero-title-line title-outline">useful things<span className="title-period">.</span></span>
               </h1>
-              <p className="hero-intro">I’m a Computer Engineering student focused on full-stack development. I work across frontend, backend and mobile, turning ideas into working applications—then testing, debugging and improving them.</p>
+              <p className="hero-intro">I’m a Computer Engineering student building full-stack and mobile applications. I enjoy connecting thoughtful interfaces with practical backend logic, then testing, debugging and improving the experience.</p>
               <div className="hero-actions">
                 <motion.a whileHover={{ y: -4, scale: 1.02 }} whileTap={{ scale: 0.98 }} className="pill-button pill-dark" href="#work">EXPLORE MY WORK <ArrowDownRight size={17} /></motion.a>
-                <a className="text-arrow" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a>
+                <a className="text-arrow" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Krutika on LinkedIn">CONNECT ON LINKEDIN <ArrowUpRight size={16} /></a>
               </div>
             </div>
             <div className="hero-visual">
@@ -307,8 +307,8 @@ function App() {
             <h2 className="about-statement reveal-up">Good software starts<br />with a problem worth<br /><em>solving.</em></h2>
             <div className="about-copy reveal-up">
               <span className="small-star">✳</span>
-              <p className="about-lead">I’m a Computer Engineering student who enjoys understanding how things work and building software that makes everyday tasks easier.</p>
-              <p>My projects help me practise the full development cycle: understanding requirements, designing interfaces, writing application logic, working with databases, testing features and fixing bugs. I’m still learning, but I focus on building things that work—not just following tutorials.</p>
+              <p className="about-lead">I’m a Computer Engineering student who enjoys understanding how systems work and building software that makes everyday tasks easier. I’m especially interested in full-stack development, backend systems and thoughtful product experiences.</p>
+              <p>My projects help me practise the full development cycle: understanding requirements, designing interfaces, writing application logic, connecting databases, testing features and fixing bugs. I’m continuing to strengthen my fundamentals by building, reviewing and improving real working projects.</p>
               <div className="about-facts"><div><strong>8.21</strong><span>B.E. CGPA · VIVA</span></div><div><strong>86.20%</strong><span>DIPLOMA · THAKUR POLYTECHNIC</span></div></div><a className="profile-link" href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={16} /> MORE ABOUT MY JOURNEY ON LINKEDIN <ArrowUpRight size={15} /></a>
             </div>
             <div className="about-character" aria-label="Illustrated developer character">
@@ -321,7 +321,7 @@ function App() {
 
         <section className="work-section" id="work">
           <div className="section-index reveal-up"><span>02 / SELECTED WORK</span><span>A FEW THINGS I'VE MADE</span></div>
-          <div className="work-heading reveal-up"><h2>Projects I've<br /><em>built.</em></h2><p>A practical look at what I’ve been learning: application development, backend logic, data analysis and interactive interfaces.</p></div>
+          <div className="work-heading reveal-up"><h2>Projects I've<br /><em>built.</em></h2><p>A selection of hands-on work across full-stack product development, community-focused web experiences, Python data analysis and interactive UI design.</p></div>
           <div className="project-track"><div className="project-stack">
             {projects.map((project, index) => (
               <article className={"project-panel project-" + project.visual} key={project.number}>
@@ -339,7 +339,7 @@ function App() {
                   <p>{project.description}</p>
                   <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
                   <p className="project-detail">{project.detail}</p>
-                  <a className="project-visit" href={project.link} target="_blank" rel="noreferrer">VIEW PROJECT ON GITHUB <ArrowUpRight size={17} /></a>
+                  <a className="project-visit" href={project.link} target="_blank" rel="noopener noreferrer" aria-label={"Open " + project.name + " GitHub repository in a new tab"}>VIEW GITHUB REPOSITORY <ArrowUpRight size={17} /></a>
                 </div>
               </article>
             ))}
@@ -371,7 +371,7 @@ function App() {
 
         <section className="skills-section" id="skills">
           <div className="section-index reveal-up"><span>04 / THE TOOLKIT</span><span>ALWAYS LEARNING SOMETHING NEW</span></div>
-          <div className="skills-heading reveal-up"><h2>My engineering<br /><em>toolkit.</em></h2><p>These are the languages, frameworks and tools I’m practising through coursework and projects. I’m strengthening the fundamentals while learning how the pieces work together.</p></div>
+          <div className="skills-heading reveal-up"><h2>My engineering<br /><em>toolkit.</em></h2><p>This is the toolkit I use across coursework and personal projects. Some technologies are stronger than others; I’m actively building depth through implementation, debugging and continued practice.</p></div>
           <div className="skills-list">
             {skillGroups.map(({number,title,icon:Icon,items}) => <div className="skill-row" key={number}>
               <span className="skill-no">{number}</span><Icon className="skill-icon" size={25} /><h3>{title}</h3><div className="skill-items">{items.map(item=><span key={item}>{item}</span>)}</div><ArrowUpRight className="skill-arrow" size={19} />
@@ -393,7 +393,7 @@ function App() {
               <article className="journey-item reveal-up"><span className="journey-date">2022 — 2025</span><div className="journey-symbol"><GraduationCap /></div><div><small>STOP 01 · FOUNDATION</small><h3>Computer Engineering Diploma</h3><p>Thakur Polytechnic · First Class Distinction · 86.20%.</p></div><span className="journey-kind">COMPLETED</span></article>
               <article className="journey-item reveal-up"><span className="journey-date">CURRENT</span><div className="journey-symbol"><GraduationCap /></div><div><small>STOP 02 · LEARNING</small><h3>Computer Engineering</h3><p>TE / Semester V · VIVA Institute of Technology. Building a stronger foundation in software, systems and product development.</p></div><span className="journey-kind">STUDENT</span></article>
               <article className="journey-item reveal-up"><span className="journey-date">2026</span><div className="journey-symbol"><Award /></div><div><small>STOP 03 · BUILDING</small><h3>Learning through projects and practice</h3><p>CodSoft Python Internship (February 2026) · Cisco Python Essentials 1 · edQuest MERN Stack Developer and Decode Problem Solving · Machine Learning learning track (30 hours).</p><p className="journey-projects">PYTHON PRACTICE: Calculator · Contact Manager · To-Do Manager · Password Generator · Rock Paper Scissors.</p></div><span className="journey-kind">CERTIFICATES</span></article>
-              <article className="journey-item reveal-up"><span className="journey-date">DEC 2026</span><div className="journey-symbol"><BriefcaseBusiness /></div><div><small>STOP 04 · REAL-WORLD THINKING</small><h3>Deloitte Australia — Technology Job Simulation</h3><p>Worked with Python to convert telemetry JSON data and ISO 8601 timestamps into epoch milliseconds, then proposed a dashboard approach. Completed all 3 local tests.</p><a href="https://www.theforage.com/" target="_blank" rel="noreferrer">VIEW FORAGE <ArrowUpRight size={13} /></a></div><span className="journey-kind">SIMULATION</span></article>
+              <article className="journey-item reveal-up"><span className="journey-date">DEC 2026</span><div className="journey-symbol"><BriefcaseBusiness /></div><div><small>STOP 04 · REAL-WORLD THINKING</small><h3>Deloitte Australia — Technology Job Simulation</h3><p>Worked with Python to convert telemetry JSON data and ISO 8601 timestamps into epoch milliseconds, then proposed a dashboard approach. Completed all 3 local tests.</p><a href="https://www.theforage.com/" target="_blank" rel="noopener noreferrer">VIEW FORAGE <ArrowUpRight size={13} /></a></div><span className="journey-kind">SIMULATION</span></article>
             </div>
           </div>
         </section>
@@ -403,7 +403,7 @@ function App() {
           <p className="contact-eyebrow reveal-up">HAVE A PROJECT, AN IDEA OR AN OPPORTUNITY?</p>
           <h2 className="contact-big">Let's build<br /><em>something</em><br />useful<span>.</span></h2>
           <div className="contact-bottom">
-            <p>I’m looking for software development internships and entry-level opportunities where I can contribute to a team, learn from experienced engineers and work on real products.</p>
+            <p>I’m open to software development internships and entry-level opportunities where I can contribute thoughtfully, learn from experienced engineers and help build products that solve real problems.</p>
             <div className="contact-links">
               <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> CONNECT ON LINKEDIN <ArrowUpRight size={15} /></a>
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Github size={17} /> EXPLORE GITHUB <ArrowUpRight size={15} /></a>
