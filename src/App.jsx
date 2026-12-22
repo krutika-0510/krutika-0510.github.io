@@ -226,6 +226,7 @@ function App() {
 
   return (
     <div className="portfolio" ref={root}>
+      <a className="skip-link" href="#main-content">SKIP TO CONTENT</a>
       <div className="intro-screen" aria-hidden="true">
         <div className="intro-grain" /><div className="intro-wash" />
         <div className="intro-grid-glow" />
@@ -254,14 +255,14 @@ function App() {
       <div className="top-progress" />
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={closeMenu}>KP<span>®</span></a>
-        <nav className={menuOpen ? "main-nav is-open" : "main-nav"}>
+        <nav id="primary-navigation" className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Primary navigation">
           {nav.map(item => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>)}
         </nav>
         <a className="header-contact" href="#contact">LET'S TALK <ArrowUpRight size={15} /></a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero" id="home">
           <div className="hero-meta hero-kicker"><span className="availability"><i /> OPEN TO OPPORTUNITIES</span><span>COMPUTER ENGINEERING · INDIA</span></div>
           <div className="hero-main">
@@ -399,8 +400,8 @@ function App() {
             <p>I’m interested in internships, entry-level software opportunities, collaborative projects and thoughtful conversations about building useful technology.</p>
             <div className="contact-links">
               <a href="https://github.com/krutika-0510?tab=repositories" target="_blank" rel="noreferrer"><Code2 size={17} /> PROJECTS <ArrowUpRight size={15} /></a>
-              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Mail size={17} /> CONTACT ME <ArrowUpRight size={15} /></a>
-              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> LINKEDIN <ArrowUpRight size={15} /></a>
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> MESSAGE ON LINKEDIN <ArrowUpRight size={15} /></a>
+              <a href="https://www.linkedin.com/in/krutika-pardule-994b12282/" target="_blank" rel="noreferrer"><Linkedin size={17} /> VIEW LINKEDIN PROFILE <ArrowUpRight size={15} /></a>
               <a href="https://github.com/krutika-0510" target="_blank" rel="noreferrer"><Github size={17} /> GITHUB <ArrowUpRight size={15} /></a>
             </div>
           </div>
