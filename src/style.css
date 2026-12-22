@@ -598,3 +598,36 @@ body{font-size:16px;line-height:1.62}
   .journey-item p{font-size:12px}
 }
 
+
+
+/* Quality pass: clearer interaction states, accessible focus and resilient layouts */
+html{scroll-padding-top:88px}
+section[id]{scroll-margin-top:88px}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,[role="tab"]:focus-visible{
+  outline:3px solid #2563eb;
+  outline-offset:4px;
+  border-radius:5px;
+}
+.project-panel{height:100%}
+.project-info{display:flex;flex-direction:column;flex:1}
+.project-info .project-visit{margin-top:auto;align-self:flex-start}
+.project-info .project-detail{max-width:66ch}
+.project-tags{row-gap:8px}
+.process-tabs button{min-height:44px}
+.contact-links a{min-height:46px}
+.site-footer a:focus-visible{outline-color:#a8f0d2}
+@media(hover:hover) and (pointer:fine){
+  .project-panel:hover .project-info{transform:translateY(-2px)}
+  .project-info{transition:transform .35s ease}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:72px}
+  section[id]{scroll-margin-top:72px}
+  .project-info .project-visit{min-height:42px;display:inline-flex;align-items:center}
+  .contact-links a{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .project-panel,.project-info,.project-art,.contact-links a{transition:none!important}
+}
